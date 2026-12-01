@@ -96,7 +96,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-1.5 text-[10px] font-black px-3 py-1.5 rounded-full border border-[#E3B341]/45 bg-[#E3B341]/10 text-[#F7E3AE] hover:bg-[#E3B341] hover:text-wine-950 hover:shadow-[0_0_22px_rgba(227,179,65,0.55)] active:scale-95 transition-all duration-300">
+        className="group inline-flex items-center gap-1.5 text-[10px] font-black px-3 py-1.5 rounded-full border border-[#E50914]/45 bg-[#E50914]/10 text-[#FFB3B8] hover:bg-[#E50914] hover:text-wine-950 hover:shadow-[0_0_22px_rgba(229,9,20,0.55)] active:scale-95 transition-all duration-300">
         <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.5a2.25 2.25 0 113.4 1.93c-.66.44-1.4.98-1.4 1.94v.63" />
           <circle cx="12" cy="17.25" r=".9" fill="currentColor" stroke="none" />
@@ -113,9 +113,9 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
             <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-l from-transparent via-gold to-transparent pointer-events-none" />
 
             {/* header */}
-            <div className="relative flex items-center gap-3.5 px-5 sm:px-7 pt-6 pb-5 border-b border-gold/15 bg-[radial-gradient(130%_130%_at_50%_0%,rgba(227,179,65,0.16),transparent_68%)]">
+            <div className="relative flex items-center gap-3.5 px-5 sm:px-7 pt-6 pb-5 border-b border-gold/15 bg-[radial-gradient(130%_130%_at_50%_0%,rgba(229,9,20,0.16),transparent_68%)]">
               <span className="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-wine-950"
-                style={{ background: 'linear-gradient(150deg, #FFF3D6, #E3B341 55%, #B8860B)', boxShadow: '0 10px 26px -8px rgba(227,179,65,0.8), inset 0 1px 0 rgba(255,255,255,0.6)' }}>
+                style={{ background: 'linear-gradient(150deg, #FFE5E5, #E50914 55%, #9F0610)', boxShadow: '0 10px 26px -8px rgba(229,9,20,0.8), inset 0 1px 0 rgba(255,255,255,0.6)' }}>
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
                   <path strokeLinecap="round" d="M2.5 9.75h19M6 14.5h4" />
@@ -136,7 +136,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                 /* ---- شاشة التكبير: الصورة وحدها حتى يظل زر الرجوع ظاهراً ---- */
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#E3B341]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#E50914]" />
                     <p className="text-[10px] font-black tracking-[0.22em] text-gold/50 uppercase">{c.caption[zoom]}</p>
                     <div className="ms-auto flex items-center gap-1.5">
                       {SHOTS.map((_, i) => (
@@ -145,7 +145,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                       ))}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-gold/25 bg-black/70 p-2 shadow-[0_0_50px_-18px_rgba(227,179,65,0.45)]">
+                  <div className="rounded-2xl border border-gold/25 bg-black/70 p-2 shadow-[0_0_50px_-18px_rgba(229,9,20,0.45)]">
                     <img src={SHOTS[zoom].src} alt={SHOTS[zoom].alt}
                       className="w-full max-h-[60vh] object-contain rounded-xl" />
                   </div>
@@ -170,7 +170,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                           <span className="absolute top-11 bottom-[-16px] start-[19px] w-px bg-gradient-to-b from-gold/45 to-gold/5" aria-hidden="true" />
                         )}
                         <span className="relative z-10 w-10 h-10 shrink-0 rounded-full grid place-items-center text-[13px] font-black text-wine-950"
-                          style={{ background: 'linear-gradient(150deg, #FFF3D6, #E3B341 58%, #B8860B)', boxShadow: '0 8px 20px -8px rgba(227,179,65,0.85), inset 0 1px 0 rgba(255,255,255,0.55)' }}
+                          style={{ background: 'linear-gradient(150deg, #FFE5E5, #E50914 58%, #9F0610)', boxShadow: '0 8px 20px -8px rgba(229,9,20,0.85), inset 0 1px 0 rgba(255,255,255,0.55)' }}
                           dir="ltr">{i + 1}</span>
                         <div className="min-w-0 pt-0.5">
                           <p className="text-[13.5px] sm:text-[15px] font-black text-white leading-snug">{s.t}</p>
@@ -183,7 +183,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                   {/* screenshots */}
                   <div>
                     <div className="flex items-center gap-2.5 mb-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#E3B341]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#E50914]" />
                       <p className="text-[10px] font-black tracking-[0.22em] text-gold/50 uppercase">{c.shotsTitle}</p>
                       <span className="ms-auto text-[10px] font-bold text-white/30">{c.zoomHint}</span>
                     </div>
@@ -195,7 +195,7 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                             <img src={sh.src} alt={sh.alt} loading="lazy"
                               className="w-full max-h-[300px] object-contain transition-transform duration-500 group-hover:scale-[1.04]" />
                             <span className="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-black/45 transition-opacity duration-300">
-                              <span className="w-9 h-9 rounded-full grid place-items-center bg-gold text-wine-950 shadow-[0_0_24px_rgba(227,179,65,0.75)]">
+                              <span className="w-9 h-9 rounded-full grid place-items-center bg-gold text-wine-950 shadow-[0_0_24px_rgba(229,9,20,0.75)]">
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4}><path strokeLinecap="round" d="M21 21l-4.35-4.35M16.5 10.5a6 6 0 11-12 0 6 6 0 0112 0zM10.5 7.5v6M7.5 10.5h6" /></svg>
                               </span>
                             </span>
@@ -210,9 +210,9 @@ export const SubscribeGuide: React.FC<{ lang: Language }> = ({ lang }) => {
                   <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-gold/[0.14] to-transparent px-4 py-4 text-center">
                     <p className="text-[13px] sm:text-[14px] font-black text-gold-light leading-snug">{c.done}</p>
                     <p className="text-[11px] font-medium text-white/45 mt-1">{c.doneSub}</p>
-                    <a href="https://kick.com/xlxwi/subscribe" target="_blank" rel="noopener noreferrer"
+                    <a href="https://kick.com/vilon" target="_blank" rel="noopener noreferrer"
                       className="mt-3.5 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[12px] font-black text-wine-950"
-                      style={{ background: 'linear-gradient(150deg, #FFF3D6, #E3B341 55%, #B8860B)', boxShadow: '0 12px 28px -10px rgba(227,179,65,0.85), inset 0 1px 0 rgba(255,255,255,0.55)' }}>
+                      style={{ background: 'linear-gradient(150deg, #FFE5E5, #E50914 55%, #9F0610)', boxShadow: '0 12px 28px -10px rgba(229,9,20,0.85), inset 0 1px 0 rgba(255,255,255,0.55)' }}>
                       {c.cta}
                       <svg className={`w-3.5 h-3.5 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.6}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                     </a>

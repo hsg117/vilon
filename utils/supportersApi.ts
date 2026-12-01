@@ -11,12 +11,11 @@ export interface TipDonor {
 }
 
 export type TipInterval = 'all' | 'week' | 'month';
-export type TipSource = 'streamlabs' | 'dokan';
+export type TipSource = 'dokan';
 
-const STREAMLABS_BASE = 'https://streamlabs.com/api/v6/370edb1df07a702/leaderboard/tip';
-const DOKAN_BASE = 'https://api.creators.sa/v1/kebab/unified/xlxwi/leaderboard';
+const DOKAN_BASE = 'https://api.creators.sa/v1/kebab/unified/vilon/leaderboard';
 
-const CACHE_PREFIX = 'xlxwi_tipboard_';
+const CACHE_PREFIX = 'vilon_tipboard_';
 export const TIP_TTL_MS = 5 * 60 * 1000;
 
 const DURATION_OF: Record<TipInterval, string> = {
@@ -27,15 +26,6 @@ const DURATION_OF: Record<TipInterval, string> = {
 
 function cacheKey(source: TipSource, interval: TipInterval): string {
   return `${CACHE_PREFIX}${source}_${interval}`;
-}
-
-function normalizeStreamlabs(input: any): TipDonor[] {
-  const arr = Array.isArray(input?.donors) ? input.donors : [];
-  return arr
-    .filter((d: any) => d && typeof d.name === 'string' && d.name.trim())
-    .map((d: any) => ({ name: d.name.trim(), rank: Number(d.rank) || 0 }))
-    .sort((a: TipDonor, b: TipDonor) => a.rank - b.rank)
-    .slice(0, 10);
 }
 
 function normalizeDokan(input: any): TipDonor[] {
@@ -66,13 +56,11 @@ function writeCache(key: string, list: TipDonor[]): void {
 }
 
 function urlFor(source: TipSource, interval: TipInterval): string {
-  return source === 'dokan'
-    ? `${DOKAN_BASE}?limit=10&duration=${DURATION_OF[interval]}`
-    : `${STREAMLABS_BASE}?interval=${interval}`;
+  return `${DOKAN_BASE}?limit=10&duration=${DURATION_OF[interval]}`;
 }
 
 function normalizeFor(source: TipSource): (raw: any) => TipDonor[] {
-  return source === 'dokan' ? normalizeDokan : normalizeStreamlabs;
+  return normalizeDokan;
 }
 
 export async function getTipLeaderboard(source: TipSource, interval: TipInterval): Promise<TipDonor[]> {

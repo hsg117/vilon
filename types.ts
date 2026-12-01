@@ -11,6 +11,8 @@ export interface SocialLink {
   hex?: string;
   subtitle?: string;
   followerCount?: string;
+  followerCountIsFake?: boolean;
+  followerCountLabel?: { ar: string; en: string };
   specialDetail?: string;
 }
 

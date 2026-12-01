@@ -3,23 +3,23 @@
 @tailwind utilities;
 
 /* ============================================================
-   xlxwi — Royal burgundy & gold design tokens
+   vilon — Royal burgundy & gold design tokens
    مستوحى من شعار الأسد الذهبي على الخمري + خلفية الإطار الملكي
    ============================================================ */
 :root {
   color-scheme: dark;
-  --wine-950: #120307;
-  --wine-900: #1b0509;
-  --wine-850: #24070d;
-  --wine-800: #2e0a12;
-  --wine-700: #3e0e1a;
-  --wine-600: #55131f;
-  --gold: #e3b341;
-  --gold-light: #f7e3ae;
-  --gold-deep: #b8860b;
-  --gold-dark: #8a5e12;
+  --wine-950: #080808;
+  --wine-900: #101010;
+  --wine-850: #171717;
+  --wine-800: #202020;
+  --wine-700: #2A080A;
+  --wine-600: #3A080A;
+  --gold: #E50914;
+  --gold-light: #FFB3B8;
+  --gold-deep: #9F0610;
+  --gold-dark: #65030A;
   --ivory: #fff7ec;
-  --crimson: #c21e3a;
+  --crimson: #E50914;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -36,18 +36,18 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--gold); color: #1b0509; }
+::selection { background: var(--gold); color: #101010; }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #170409; }
-::-webkit-scrollbar-thumb { background: linear-gradient(#e3b341, #6b4708); border-radius: 99px; border: 2px solid #170409; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#E50914, #65030A); border-radius: 99px; border: 2px solid #170409; }
 
 /* ============================================================
    Backgrounds
    ============================================================ */
 /* الإطار الملكي (Royal Burgundy Heraldic Frame) — برغندي + ذهبي */
 .responsive_bg {
-  background-image: url('/bg-heraldic.webp');
+  background-image: url('/vilon-bg-desktop.png');
   /* الشاشات الطولية: وسط الخلفية فقط، بلا تمديد مشوّه */
   background-size: cover;
   background-position: center;
@@ -62,7 +62,7 @@ body {
    100% 100% بدل cover: الإطار بزواياه الذهبية يظهر كاملاً بدل قصّ الجانبين */
 @media (max-width: 767px) {
   .responsive_bg {
-    background-image: url('/bg-mobile.webp');
+    background-image: url('/vilon-bg-mobile.png');
     background-size: 100% 100%;
     opacity: 1;
   }
@@ -79,8 +79,8 @@ body {
 }
 
 .grid-lines {
-  background-image: linear-gradient(rgba(227, 179, 65, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(227, 179, 65, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(229, 9, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 9, 20, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
@@ -89,14 +89,14 @@ body {
 /* ============================================================
    Gold typography helpers
    ============================================================ */
-.text-stroke { -webkit-text-stroke: 1.5px rgba(227, 179, 65, 0.35); color: transparent; }
-.text-stroke-gold { -webkit-text-stroke: 1.5px rgba(227, 179, 65, 0.7); color: transparent; }
+.text-stroke { -webkit-text-stroke: 1.5px rgba(229, 9, 20, 0.35); color: transparent; }
+.text-stroke-gold { -webkit-text-stroke: 1.5px rgba(229, 9, 20, 0.7); color: transparent; }
 @media (min-width: 768px) {
   .text-stroke, .text-stroke-gold { -webkit-text-stroke-width: 2px; }
 }
 
 .gold-foil {
-  background: linear-gradient(168deg, #fff3d6 0%, #e3b341 34%, #9a6b15 58%, #f7e3ae 78%, #b8860b 100%);
+  background: linear-gradient(168deg, #fff3d6 0%, #E50914 34%, #9F0610 58%, #f7e3ae 78%, #9F0610 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -104,9 +104,9 @@ body {
 }
 
 /* علامة الاسم في القائمة العلوية — ذهب مصقول يتوهّج عند المرور */
-.nav-brand:hover .nav-wm { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 0 11px rgba(227, 179, 65, 0.6)); }
+.nav-brand:hover .nav-wm { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 0 11px rgba(229, 9, 20, 0.6)); }
 .nav-wm {
-  background: linear-gradient(180deg, #fff3d6 0%, #e3b341 46%, #b8860b 100%);
+  background: linear-gradient(180deg, #fff3d6 0%, #E50914 46%, #9F0610 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -116,7 +116,7 @@ body {
 
 /* thin engraved hairline used under section titles */.rule-gold {
   height: 1px;
-  background: linear-gradient(to left, rgba(227, 179, 65, 0.65), rgba(227, 179, 65, 0.08) 45%, transparent);
+  background: linear-gradient(to left, rgba(229, 9, 20, 0.65), rgba(229, 9, 20, 0.08) 45%, transparent);
 }
 
 /* ornament divider — diamond in a gold thread */
@@ -131,7 +131,7 @@ body {
   content: "";
   height: 1px;
   width: min(120px, 22vw);
-  background: linear-gradient(to var(--dir, left), transparent, rgba(227, 179, 65, 0.7));
+  background: linear-gradient(to var(--dir, left), transparent, rgba(229, 9, 20, 0.7));
 }
 .ornament::after { --dir: right; }
 
@@ -139,7 +139,7 @@ body {
    Glass — أخف على الجوال (blur أقل + بدون طبقة إضافية)
    ============================================================ */
 .glass {
-  background: rgba(27, 5, 9, 0.78);
+  background: rgba(16, 16, 16, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -151,8 +151,8 @@ body {
 
 /* card surface used across the whole site */
 .panel {
-  background: linear-gradient(165deg, rgba(46, 10, 18, 0.92), rgba(18, 3, 7, 0.94));
-  border: 1px solid rgba(227, 179, 65, 0.16);
+  background: linear-gradient(165deg, rgba(24, 24, 24, 0.92), rgba(0, 0, 0, 0.94));
+  border: 1px solid rgba(229, 9, 20, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.06), 0 24px 60px -28px rgba(0, 0, 0, 0.9);
 }
 
@@ -219,8 +219,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   inset: -14px;
   border-radius: 9999px;
   border: 1px solid transparent;
-  border-top-color: rgba(227, 179, 65, 0.9);
-  border-bottom-color: rgba(227, 179, 65, 0.9);
+  border-top-color: rgba(229, 9, 20, 0.9);
+  border-bottom-color: rgba(229, 9, 20, 0.9);
   animation: spin 6s linear infinite;
   pointer-events: none;
   opacity: 0.6;
@@ -229,7 +229,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   position: absolute;
   inset: -7px;
   border-radius: 9999px;
-  border: 1px dashed rgba(227, 179, 65, 0.35);
+  border: 1px dashed rgba(229, 9, 20, 0.35);
   animation: spin 13s linear infinite reverse;
   pointer-events: none;
 }
@@ -239,7 +239,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   height: 22%;
   width: 100%;
   top: -22%;
-  background: linear-gradient(to bottom, transparent, rgba(227, 179, 65, 0.32), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(229, 9, 20, 0.32), transparent);
   animation: scanMove 3.6s linear infinite;
   pointer-events: none;
   z-index: 20;
@@ -267,7 +267,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   margin: 26px -12px 0;
   padding: 12px 0;
   background:
-    linear-gradient(90deg, rgba(18, 3, 7, 0.92) 0%, rgba(46, 10, 18, 0.7) 14%, rgba(62, 14, 26, 0.6) 50%, rgba(46, 10, 18, 0.7) 86%, rgba(18, 3, 7, 0.92) 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(24, 24, 24, 0.7) 14%, rgba(32, 32, 32, 0.6) 50%, rgba(24, 24, 24, 0.7) 86%, rgba(0, 0, 0, 0.92) 100%);
   box-shadow: inset 0 14px 26px -16px rgba(0, 0, 0, 0.95), inset 0 -14px 26px -16px rgba(0, 0, 0, 0.95);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
@@ -286,7 +286,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(138, 94, 18, 0.5) 12%, #e3b341 38%, #fff3d6 50%, #e3b341 62%, rgba(138, 94, 18, 0.5) 88%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(138, 94, 18, 0.5) 12%, #E50914 38%, #fff3d6 50%, #E50914 62%, rgba(138, 94, 18, 0.5) 88%, transparent);
   opacity: 0.55;
 }
 .hq-strip::before { top: 0; }
@@ -329,16 +329,16 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 }
 .hq-txt { color: rgba(255, 247, 236, 0.58); }
 .hq-txt-gold {
-  color: #e3b341;
-  text-shadow: 0 0 20px rgba(227, 179, 65, 0.45);
+  color: #E50914;
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.45);
 }
 .hq-dia {
   width: 7px;
   height: 7px;
   flex: none;
   transform: rotate(45deg);
-  background: linear-gradient(140deg, #fff3d6, #e3b341 55%, #8a5e12);
-  box-shadow: 0 0 12px rgba(227, 179, 65, 0.65);
+  background: linear-gradient(140deg, #fff3d6, #E50914 55%, #65030A);
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.65);
 }
 /* عنوان مجموعة داخل الشريط — خيطان رفيعان يحضنان الكلمة */
 .hq-tag {
@@ -348,13 +348,13 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.3em;
-  color: rgba(227, 179, 65, 0.55);
+  color: rgba(229, 9, 20, 0.55);
 }
 .hq-tag-line {
   width: 26px;
   height: 1px;
   flex: none;
-  background: linear-gradient(90deg, transparent, rgba(227, 179, 65, 0.6));
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.6));
 }
 .hq-tag-line:last-child { transform: scaleX(-1); }
 /* بطاقة شخصية: صورة دائرية + اسم + انتساب — الفرق بين الشخصيتين بلون الحلقة */
@@ -366,8 +366,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   padding-inline-start: 6px;
   padding-inline-end: 14px;
   border-radius: 999px;
-  border: 1px solid rgba(227, 179, 65, 0.24);
-  background: linear-gradient(155deg, rgba(62, 14, 26, 0.92), rgba(18, 3, 7, 0.94));
+  border: 1px solid rgba(229, 9, 20, 0.24);
+  background: linear-gradient(155deg, rgba(32, 32, 32, 0.92), rgba(0, 0, 0, 0.94));
   box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.08), 0 6px 18px -10px rgba(0, 0, 0, 0.9);
 }
 .hq-char img {
@@ -376,7 +376,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   flex: none;
   border-radius: 999px;
   object-fit: cover;
-  background: #120307;
+  background: #080808;
 }
 .hq-char-body {
   display: flex;
@@ -397,8 +397,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   color: rgba(255, 247, 236, 0.5);
 }
 /* السكراب = ذهب المؤسس · IAA = فضي استخباراتي هادئ */
-.hq-char-gold img { box-shadow: 0 0 0 1.5px rgba(227, 179, 65, 0.75), 0 0 16px -2px rgba(227, 179, 65, 0.5); }
-.hq-char-gold .hq-char-name { color: #e3b341; }
+.hq-char-gold img { box-shadow: 0 0 0 1.5px rgba(229, 9, 20, 0.75), 0 0 16px -2px rgba(229, 9, 20, 0.5); }
+.hq-char-gold .hq-char-name { color: #E50914; }
 .hq-char-ice { border-color: rgba(190, 208, 222, 0.22); }
 .hq-char-ice img { box-shadow: 0 0 0 1.5px rgba(190, 208, 222, 0.6), 0 0 16px -3px rgba(190, 208, 222, 0.35); }
 .hq-char-ice .hq-char-name { color: #cfdde8; }
@@ -414,15 +414,15 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Theater chat scrollbar */
-.theater-scroll { scrollbar-width: thin; scrollbar-color: rgba(227,179,65,0.6) rgba(255,247,236,0.04); scroll-behavior: auto; }
+.theater-scroll { scrollbar-width: thin; scrollbar-color: rgba(229,9,20,0.6) rgba(255,247,236,0.04); scroll-behavior: auto; }
 .theater-scroll::-webkit-scrollbar { width: 6px; }
 .theater-scroll::-webkit-scrollbar-track { background: transparent; border-radius: 99px; margin: 12px 0; }
 .theater-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #f7e3ae, #e3b341 45%, #7a5a12);
+  background: linear-gradient(to bottom, #f7e3ae, #E50914 45%, #65030A);
   border-radius: 99px;
-  box-shadow: 0 0 10px rgba(227, 179, 65, 0.4);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
 }
-.theater-scroll::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, #fff3d6, #e3b341 45%, #9a6b15); }
+.theater-scroll::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, #fff3d6, #E50914 45%, #9F0610); }
 
 @keyframes chat-in {
   0% { opacity: 0; transform: translateY(10px) scale(0.99); }
@@ -432,9 +432,9 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 @media (prefers-reduced-motion: reduce) { .chat-msg { animation: none; } }
 
 @keyframes live-ring {
-  0% { box-shadow: 0 0 0 0 rgba(194, 30, 58, 0.6); }
-  70% { box-shadow: 0 0 0 9px rgba(194, 30, 58, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(194, 30, 58, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.6); }
+  70% { box-shadow: 0 0 0 9px rgba(229, 9, 20, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
 }
 .live-dot { animation: live-ring 1.8s ease-out infinite; }
 .perspective-1000 { perspective: 1200px; }
@@ -458,9 +458,9 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 .tier-head-line {
   height: 1px;
   width: clamp(20px, 7vw, 84px);
-  background: linear-gradient(90deg, transparent, rgba(227, 179, 65, 0.5));
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.5));
 }
-.tier-head-line:last-child { background: linear-gradient(270deg, transparent, rgba(227, 179, 65, 0.5)); }
+.tier-head-line:last-child { background: linear-gradient(270deg, transparent, rgba(229, 9, 20, 0.5)); }
 
 .tier-ladder {
   position: relative;
@@ -484,7 +484,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   position: absolute;
   left: -6%; right: -6%; bottom: -14px;
   height: 62%;
-  background: radial-gradient(58% 78% at 50% 100%, rgba(227, 179, 65, 0.09), transparent 72%);
+  background: radial-gradient(58% 78% at 50% 100%, rgba(229, 9, 20, 0.09), transparent 72%);
   pointer-events: none;
 }
 
@@ -493,7 +493,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   position: absolute;
   left: 0; right: 0; bottom: 4px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(227, 179, 65, 0.3) 16%, rgba(227, 179, 65, 0.3) 84%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.3) 16%, rgba(229, 9, 20, 0.3) 84%, transparent);
 }
 
 /* الغلاف يحمل الدخول فقط؛ النموّ الرأسي على العمود نفسه، والرفع على hover —
@@ -523,8 +523,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--tc, #E3B341) 72%, #FFF3D6);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.85), 0 0 14px color-mix(in srgb, var(--tc, #E3B341) 45%, transparent);
+  color: color-mix(in srgb, var(--tc, #E50914) 72%, #FFE5E5);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.85), 0 0 14px color-mix(in srgb, var(--tc, #E50914) 45%, transparent);
   transition: color 0.38s var(--ease), text-shadow 0.38s var(--ease), translate 0.38s var(--ease);
 }
 .tier-amount i {
@@ -533,9 +533,9 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   opacity: 0.82;
 }
 .tier-col:hover .tier-amount {
-  color: #FFF3D6;
+  color: #FFE5E5;
   translate: 0 -6px;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--tc, #E3B341) 90%, transparent);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--tc, #E50914) 90%, transparent);
 }
 
 /* العمود: وجه علوي فاتح + جسم معدني + حافتان مظلمتان تعطيانه سماكة أسطوانية */
@@ -546,15 +546,15 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   height: calc(var(--h, 60%) - 16px);
   overflow: hidden;
   border-radius: 11px 11px 4px 4px;
-  border: 1px solid color-mix(in srgb, var(--tc, #E3B341) 46%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc, #E50914) 46%, transparent);
   border-bottom-color: rgba(0, 0, 0, 0.5);
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.14) 20%, transparent 44%, rgba(0, 0, 0, 0.2) 78%, rgba(0, 0, 0, 0.55) 100%),
-    radial-gradient(76% 34% at 50% 100%, color-mix(in srgb, var(--tc, #E3B341) 34%, transparent), transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--tc, #E3B341) 84%, #ffffff) 0%, var(--tc) 20%, color-mix(in srgb, var(--tc, #E3B341) 40%, #150309) 66%, #0A0206 92%, color-mix(in srgb, var(--tc, #E3B341) 18%, #0A0206) 100%);
+    radial-gradient(76% 34% at 50% 100%, color-mix(in srgb, var(--tc, #E50914) 34%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tc, #E50914) 84%, #ffffff) 0%, var(--tc) 20%, color-mix(in srgb, var(--tc, #E50914) 40%, #101010) 66%, #0A0206 92%, color-mix(in srgb, var(--tc, #E50914) 18%, #0A0206) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 0 26px -10px var(--tc, #E3B341),
+    0 0 26px -10px var(--tc, #E50914),
     0 12px 22px -16px rgba(0, 0, 0, 0.95);
   transform-origin: bottom center;
   animation: tier-raise 0.85s var(--ease) 0.12s both;
@@ -570,11 +570,11 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   filter: brightness(1.09);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.68),
-    0 0 34px -6px var(--tc, #E3B341),
+    0 0 34px -6px var(--tc, #E50914),
     0 20px 30px -18px rgba(0, 0, 0, 1);
 }
 .tier-col:active .tier-pillar { translate: 0 -2px; }
-.tier-col:focus-visible { outline: 2px solid var(--tc, #E3B341); outline-offset: 4px; border-radius: 12px; }
+.tier-col:focus-visible { outline: 2px solid var(--tc, #E50914); outline-offset: 4px; border-radius: 12px; }
 
 /* الوجه العلوي: صفيحة مصقولة بلون المستوى، لا تبيّض مفرط */
 .tier-cap {
@@ -582,7 +582,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   top: 0; left: 0; right: 0;
   height: 12px;
   border-radius: 11px 11px 46% 46% / 12px 12px 7px 7px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tc, #E3B341) 52%, #ffffff) 0%, color-mix(in srgb, var(--tc, #E3B341) 86%, #ffffff) 44%, transparent 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc, #E50914) 52%, #ffffff) 0%, color-mix(in srgb, var(--tc, #E50914) 86%, #ffffff) 44%, transparent 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
@@ -604,17 +604,17 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   left: 12%; right: 12%; bottom: 0;
   height: 7px;
   border-radius: 4px;
-  border: 1px solid rgba(227, 179, 65, 0.14);
-  border-top-color: color-mix(in srgb, var(--tc, #E3B341) 40%, rgba(227, 179, 65, 0.2));
-  background: linear-gradient(180deg, #33101A 0%, #140309 62%, #080104 100%);
-  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 1), 0 0 14px -6px color-mix(in srgb, var(--tc, #E3B341) 60%, transparent);
+  border: 1px solid rgba(229, 9, 20, 0.14);
+  border-top-color: color-mix(in srgb, var(--tc, #E50914) 40%, rgba(229, 9, 20, 0.2));
+  background: linear-gradient(180deg, #202020 0%, #101010 62%, #080104 100%);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 1), 0 0 14px -6px color-mix(in srgb, var(--tc, #E50914) 60%, transparent);
 }
 .tier-floor {
   position: absolute;
   left: 18%; right: 18%; bottom: 0;
   height: 10px;
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tc, #E3B341) 72%, transparent), transparent 74%);
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tc, #E50914) 72%, transparent), transparent 74%);
   filter: blur(7px);
   opacity: 0.5;
   transition: opacity 0.38s var(--ease);
@@ -625,7 +625,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 .tier-pillar-top {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 0 34px -8px var(--tc, #E3B341),
+    0 0 34px -8px var(--tc, #E50914),
     0 14px 24px -16px rgba(0, 0, 0, 1);
 }
 .tier-pillar-top::after {
@@ -674,10 +674,10 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   border-radius: 18px;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid color-mix(in srgb, var(--tc, #E3B341) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc, #E50914) 20%, transparent);
   background:
-    radial-gradient(112% 66% at 50% 0%, color-mix(in srgb, var(--tc, #E3B341) 13%, transparent), transparent 68%),
-    linear-gradient(180deg, rgba(52, 12, 22, 0.55) 0%, rgba(12, 3, 7, 0.9) 100%);
+    radial-gradient(112% 66% at 50% 0%, color-mix(in srgb, var(--tc, #E50914) 13%, transparent), transparent 68%),
+    linear-gradient(180deg, rgba(28, 28, 28, 0.55) 0%, rgba(8, 8, 8, 0.9) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.06), 0 16px 30px -24px rgba(0, 0, 0, 0.95);
   animation: tier-rise 0.5s var(--ease) both;
   animation-delay: 0.5s;
@@ -685,10 +685,10 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 }
 .tier-crest:hover {
   translate: 0 -5px;
-  border-color: color-mix(in srgb, var(--tc, #E3B341) 44%, transparent);
-  box-shadow: 0 26px 40px -26px rgba(0, 0, 0, 1), 0 0 42px -20px var(--tc, #E3B341);
+  border-color: color-mix(in srgb, var(--tc, #E50914) 44%, transparent);
+  box-shadow: 0 26px 40px -26px rgba(0, 0, 0, 1), 0 0 42px -20px var(--tc, #E50914);
 }
-.tier-crest:focus-visible { outline: 2px solid var(--tc, #E3B341); outline-offset: 3px; }
+.tier-crest:focus-visible { outline: 2px solid var(--tc, #E50914); outline-offset: 3px; }
 
 /* حافة علوية بلون النادي تربط البطاقة بلغة الأعمدة */
 .tier-crest::before {
@@ -696,7 +696,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   position: absolute;
   top: 0; left: 13%; right: 13%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--tc, #E3B341), transparent);
+  background: linear-gradient(90deg, transparent, var(--tc, #E50914), transparent);
   opacity: 0.55;
   transition: opacity 0.4s var(--ease);
 }
@@ -728,7 +728,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tc, #E3B341) 32%, transparent), transparent 68%);
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--tc, #E50914) 32%, transparent), transparent 68%);
   filter: blur(7px);
   opacity: 0.8;
   transition: opacity 0.4s var(--ease);
@@ -755,7 +755,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #FFF3D6 8%, #E3B341 62%, #A9761A 98%);
+  background: linear-gradient(180deg, #FFE5E5 8%, #E50914 62%, #9F0610 98%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -772,7 +772,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   font-weight: 900;
   letter-spacing: 0.22em;
   padding-inline-start: 0.22em;
-  color: color-mix(in srgb, var(--tc, #E3B341) 60%, #FFF3D6);
+  color: color-mix(in srgb, var(--tc, #E50914) 60%, #FFE5E5);
 }
 
 /* المعيّن الفاصل: لا نص، لا لغة — رمز واحد يكفي */
@@ -783,16 +783,16 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   width: 30px; height: 30px;
   rotate: 45deg;
   border-radius: 8px;
-  border: 1px solid rgba(227, 179, 65, 0.4);
-  background: linear-gradient(180deg, #33101A, #0C0206);
-  box-shadow: 0 0 24px -8px rgba(227, 179, 65, 0.75), inset 0 1px 0 rgba(255, 243, 214, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.4);
+  background: linear-gradient(180deg, #202020, #0B0B0B);
+  box-shadow: 0 0 24px -8px rgba(229, 9, 20, 0.75), inset 0 1px 0 rgba(255, 243, 214, 0.12);
 }
 .tier-clash b {
   rotate: -45deg;
   font-size: 15px;
   font-weight: 900;
   line-height: 1;
-  color: #E3B341;
+  color: #E50914;
 }
 
 @media (min-width: 640px) {
@@ -823,16 +823,16 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 }
 
 /* ============================================================
-   Hero wordmark "XLXWI" — gold foil, engraved depth, slow sheen
+   Hero wordmark "VILON" — gold foil, engraved depth, slow sheen
    ============================================================ */
 .wm-mark {
-  filter: drop-shadow(0 0 34px rgba(227, 179, 65, 0.18));
+  filter: drop-shadow(0 0 34px rgba(229, 9, 20, 0.18));
 }
 .wm-mark::before {
   content: "";
   position: absolute;
   inset: -12% -6%;
-  background: radial-gradient(ellipse 55% 45% at 50% 55%, rgba(227, 179, 65, 0.24), transparent 70%);
+  background: radial-gradient(ellipse 55% 45% at 50% 55%, rgba(229, 9, 20, 0.24), transparent 70%);
   filter: blur(30px);
   animation: wm-aura 4.5s ease-in-out infinite;
   pointer-events: none;
@@ -845,14 +845,14 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
 /* نفس معادلة iABS: خط رفيع + وهج خفيف (مو خط سميك) */
 .wm-stroke {
   color: transparent;
-  -webkit-text-stroke: 2px rgba(227, 179, 65, 0.92);
+  -webkit-text-stroke: 2px rgba(229, 9, 20, 0.92);
   paint-order: stroke fill;
 }
 @media (min-width: 768px) { .wm-stroke { -webkit-text-stroke-width: 2.5px; } }
 
 .wm-depth { position: absolute; inset: 0; display: block; pointer-events: none; color: transparent; paint-order: stroke fill; user-select: none; }
-.wm-depth-1 { transform: translate(3px, 3px); -webkit-text-stroke: 2px rgba(194, 30, 58, 0.24); }
-.wm-depth-2 { transform: translate(7px, 7px); -webkit-text-stroke: 2px rgba(227, 179, 65, 0.11); }
+.wm-depth-1 { transform: translate(3px, 3px); -webkit-text-stroke: 2px rgba(229, 9, 20, 0.24); }
+.wm-depth-2 { transform: translate(7px, 7px); -webkit-text-stroke: 2px rgba(229, 9, 20, 0.11); }
 
 .wm-letter {
   display: inline-block;
@@ -875,13 +875,13 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   50% { transform: translateY(-7px) rotate(-1deg); }
 }
 
-.wm-mark:hover .wm-stroke { color: rgba(227, 179, 65, 0.12); -webkit-text-stroke-color: rgba(247, 227, 174, 1); }
+.wm-mark:hover .wm-stroke { color: rgba(229, 9, 20, 0.12); -webkit-text-stroke-color: rgba(247, 227, 174, 1); }
 .wm-sheen {
   position: absolute;
   inset: 0;
   display: block;
   color: transparent;
-  background: linear-gradient(100deg, transparent 43%, rgba(255, 251, 235, 0.26) 47%, rgba(227, 179, 65, 0.32) 50%, rgba(255, 251, 235, 0.26) 53%, transparent 57%);
+  background: linear-gradient(100deg, transparent 43%, rgba(255, 251, 235, 0.26) 47%, rgba(229, 9, 20, 0.32) 50%, rgba(255, 251, 235, 0.26) 53%, transparent 57%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -905,18 +905,18 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   border-radius: 18px;
   border: 1px solid transparent;
   background:
-    linear-gradient(150deg, rgba(62, 14, 26, 0.92), rgba(18, 3, 7, 0.95)) padding-box,
-    linear-gradient(120deg, rgba(255, 243, 214, 0.85), #e3b341 32%, #8a5e12 62%, #f7e3ae 100%) border-box;
-  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.95), 0 0 26px -8px rgba(227, 179, 65, 0.35);
+    linear-gradient(150deg, rgba(32, 32, 32, 0.92), rgba(0, 0, 0, 0.95)) padding-box,
+    linear-gradient(120deg, rgba(255, 243, 214, 0.85), #E50914 32%, #65030A 62%, #f7e3ae 100%) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.95), 0 0 26px -8px rgba(229, 9, 20, 0.35);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 /* الدرع صار رابطاً لحساب الكلان — إشارة ↗ صغيرة + رفع خفيف عند المرور */
 .clan-crest:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.16), 0 22px 46px -20px rgba(0, 0, 0, 0.95), 0 0 36px -6px rgba(227, 179, 65, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.16), 0 22px 46px -20px rgba(0, 0, 0, 0.95), 0 0 36px -6px rgba(229, 9, 20, 0.6);
 }
 .clan-crest:active { transform: translateY(0) scale(0.985); }
-.clan-crest:focus-visible { outline: 2px solid #e3b341; outline-offset: 3px; }
+.clan-crest:focus-visible { outline: 2px solid #E50914; outline-offset: 3px; }
 .clan-crest-go {
   display: grid;
   place-items: center;
@@ -925,15 +925,15 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   flex: none;
   margin-inline-start: 3px;
   border-radius: 8px;
-  border: 1px solid rgba(227, 179, 65, 0.35);
+  border: 1px solid rgba(229, 9, 20, 0.35);
   color: rgba(247, 227, 174, 0.72);
   transition: color 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 .clan-crest-go svg { width: 12px; height: 12px; }
 .clan-crest:hover .clan-crest-go {
-  color: #1b0509;
+  color: #101010;
   border-color: transparent;
-  background: linear-gradient(150deg, #fff3d6, #e3b341 60%, #b8860b);
+  background: linear-gradient(150deg, #fff3d6, #E50914 60%, #9F0610);
 }
 .clan-crest-shield {
   position: relative;
@@ -942,12 +942,12 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: radial-gradient(125% 125% at 50% 0%, #3e0e1a 0%, #1b0509 60%, #120307 100%);
+  background: radial-gradient(125% 125% at 50% 0%, #2A080A 0%, #101010 60%, #080808 100%);
   box-shadow:
-    inset 0 0 0 1.2px rgba(227, 179, 65, 0.6),
+    inset 0 0 0 1.2px rgba(229, 9, 20, 0.6),
     inset 0 1px 0 rgba(255, 243, 214, 0.16),
     0 8px 20px -8px rgba(0, 0, 0, 0.9),
-    0 0 24px -8px rgba(227, 179, 65, 0.6);
+    0 0 24px -8px rgba(229, 9, 20, 0.6);
 }
 .clan-crest-shield img {
   width: 30px;
@@ -962,8 +962,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   min-width: 19px;
   padding: 0 3px;
   border-radius: 7px;
-  background: #1b0509;
-  border: 1px solid rgba(227, 179, 65, 0.6);
+  background: #101010;
+  border: 1px solid rgba(229, 9, 20, 0.6);
   color: #f7e3ae;
   font-family: "Bangers", "Outfit", cursive;
   font-size: 12px;
@@ -978,7 +978,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.34em;
-  color: rgba(227, 179, 65, 0.7);
+  color: rgba(229, 9, 20, 0.7);
 }
 .clan-crest-txt em {
   font-style: normal;
@@ -987,7 +987,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   line-height: 0.95;
   letter-spacing: 0.06em;
   color: transparent;
-  background: linear-gradient(168deg, #fff3d6 0%, #e3b341 34%, #9a6b15 58%, #f7e3ae 78%, #b8860b 100%);
+  background: linear-gradient(168deg, #fff3d6 0%, #E50914 34%, #9F0610 58%, #f7e3ae 78%, #9F0610 100%);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.65));
@@ -997,9 +997,9 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   align-items: center;
   padding: 8px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(194, 30, 58, 0.5);
-  background: linear-gradient(160deg, rgba(194, 30, 58, 0.22), rgba(194, 30, 58, 0.06));
-  color: #e4506a;
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  background: linear-gradient(160deg, rgba(229, 9, 20, 0.22), rgba(229, 9, 20, 0.06));
+  color: #FF5963;
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.06em;
@@ -1024,8 +1024,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   text-align: center;
   padding: 13px 8px 12px;
   border-radius: 18px;
-  border: 1px solid rgba(227, 179, 65, 0.16);
-  background: linear-gradient(168deg, rgba(62, 14, 26, 0.6) 0%, rgba(27, 5, 9, 0.72) 55%, rgba(18, 3, 7, 0.82) 100%);
+  border: 1px solid rgba(229, 9, 20, 0.16);
+  background: linear-gradient(168deg, rgba(32, 32, 32, 0.6) 0%, rgba(16, 16, 16, 0.72) 55%, rgba(0, 0, 0, 0.82) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.08), 0 16px 32px -20px rgba(0, 0, 0, 0.95);
   backdrop-filter: blur(6px);
 }
@@ -1044,11 +1044,11 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   right: 22%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(227, 179, 65, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.55), transparent);
 }
 .stat-tile-hot {
-  border-color: rgba(227, 179, 65, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.16), 0 0 30px -10px rgba(227, 179, 65, 0.55),
+  border-color: rgba(229, 9, 20, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.16), 0 0 30px -10px rgba(229, 9, 20, 0.55),
     0 16px 32px -20px rgba(0, 0, 0, 0.95);
 }
 .stat-tile-hot .stat-tile-line { background: linear-gradient(90deg, transparent, #f7e3ae, transparent); }
@@ -1058,7 +1058,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; bord
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   color: transparent;
-  background: linear-gradient(168deg, #fff3d6 0%, #e3b341 36%, #9a6b15 60%, #f7e3ae 80%, #b8860b 100%);
+  background: linear-gradient(168deg, #fff3d6 0%, #E50914 36%, #9F0610 60%, #f7e3ae 80%, #9F0610 100%);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55));

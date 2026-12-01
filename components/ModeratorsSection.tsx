@@ -47,7 +47,7 @@ interface ModProfile {
   live: boolean;
 }
 
-const CACHE_KEY = 'xlxwi_mods_cache_v1';
+const CACHE_KEY = 'vilon_mods_cache_v1';
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const REFRESH_MS = 10 * 60 * 1000;
 
@@ -257,7 +257,7 @@ const ModeratorsSection: React.FC<{ lang: Language }> = ({ lang }) => {
           return (
             <div
               key={uid(m)}
-              className="group relative overflow-hidden rounded-[22px] border border-gold/15 bg-wine-900/85 transition-all hover:border-gold/50 hover:-translate-y-1 hover:shadow-[0_24px_60px_-16px_rgba(227,179,65,0.35)] duration-300 opacity-0 animate-fade-in-up"
+              className="group relative overflow-hidden rounded-[22px] border border-gold/15 bg-wine-900/85 transition-all hover:border-gold/50 hover:-translate-y-1 hover:shadow-[0_24px_60px_-16px_rgba(229,9,20,0.35)] duration-300 opacity-0 animate-fade-in-up"
               style={{ animationDelay: `${Math.min(i * 70, 490)}ms` }}
             >
               {/* بانر */}
@@ -313,7 +313,7 @@ const ModeratorsSection: React.FC<{ lang: Language }> = ({ lang }) => {
                   <div className="relative w-14 h-14 shrink-0">
                     <span
                       className="absolute inset-0 block rounded-full p-[2px]"
-                      style={{ background: 'conic-gradient(from 200deg,#FFF3D6,#8A5E12,#F7E3AE,#8A5E12,#FFF3D6)' }}
+                      style={{ background: 'conic-gradient(from 200deg,#FFE5E5,#65030A,#FFB3B8,#65030A,#FFE5E5)' }}
                     >
                       <span className="w-full h-full rounded-full bg-wine-950 flex items-center justify-center font-black text-xl text-gold-light">
                         {m.kick.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'خ'}
@@ -329,7 +329,7 @@ const ModeratorsSection: React.FC<{ lang: Language }> = ({ lang }) => {
                       )}
                     </span>
                     {p.live && (
-                      <span className="absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full bg-gold border-2 border-wine-950 shadow-[0_0_10px_#E3B341]" />
+                      <span className="absolute bottom-0 end-0 w-3.5 h-3.5 rounded-full bg-gold border-2 border-wine-950 shadow-[0_0_10px_#E50914]" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1 pb-0.5">

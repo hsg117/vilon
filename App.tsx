@@ -8,21 +8,19 @@ import type { StreamDetail } from './components/LiveTheater';
 
 // Heavy below-fold / on-demand chunks — split out of the first paint
 const StatsSection = lazy(() => import('./components/StatsSection').then(m => ({ default: m.StatsSection })));
-const ModeratorsSection = lazy(() => import('./components/ModeratorsSection'));
 // hls.js يزن نصف ميغا — يُسحب فقط لحظة فتح مشغّل التسجيل، لا مع الحزمة الأولى
 const MediaModal = lazy(() => import('./components/MediaModal').then(m => ({ default: m.MediaModal })));
 // الشات يجيب معه pusher-js (~70KB) — ينزّل فقط وقت البث المباشر
 const LiveTheater = lazy(() => import('./components/LiveTheater').then(m => ({ default: m.LiveTheater })));
 
 // --- Constants ---
-const BRAND_LOGO = "xlxwi-logo.webp";
+const BRAND_LOGO = "vilon-logo.webp";
 import { kickFetch } from './utils/kickApi';
 import { getAllSocialMediaStats, formatFollowerCount, readSocialCache, SOCIAL_TTL_MS, FALLBACK } from './utils/socialMediaApi';
 import { fetchBotrixLeaderboard } from './utils/botrixApi';
-import { getTipLeaderboard, type TipSource, TipDonor, TipInterval } from './utils/supportersApi';
 
-const SITE_BACKGROUND = "bg-heraldic.webp";
-const CHANNEL_SLUG = 'xlxwi';
+const SITE_BACKGROUND = "vilon-bg-desktop.png";
+const CHANNEL_SLUG = 'vilon';
 
 /** كيك ترجع وقت البث بصيغة "2026-10-31 02:37:59" بتوقيت غرينتش بدون منطقة — نحوّلها لطابع زمني صحيح */
 const kickTime = (value?: string | null): number | null => {
@@ -32,7 +30,6 @@ const kickTime = (value?: string | null): number | null => {
     return Number.isNaN(ms) ? null : ms;
 };
 
-const CLAN = { latin: 'LEVEL ONE', ar: 'كلان لفل ون', tag: '#StayOne' };
 
 /**
  * كاش آخر بث حي — صالح ثلاث ساعات فقط.
@@ -40,7 +37,7 @@ const CLAN = { latin: 'LEVEL ONE', ar: 'كلان لفل ون', tag: '#StayOne' }
  */
 const readStreamCache = (slug: string): StreamDetail | null => {
     try {
-        const raw = localStorage.getItem(`xlxwi_stream_${slug}`);
+        const raw = localStorage.getItem(`vilon_stream_${slug}`);
         if (!raw) return null;
         const parsed = JSON.parse(raw) as StreamDetail & { cachedAt?: number };
         if (!parsed?.cachedAt || Date.now() - parsed.cachedAt > 3 * 3600_000) return null;
@@ -70,12 +67,12 @@ const createSocialLink = (key: string, value: string, followerCount?: string, sp
 
 const KICK_SOCIAL: SocialLink = {
     name: 'KICK',
-    url: 'https://kick.com/xlxwi',
+    url: 'https://kick.com/vilon',
     icon: <KickIcon className="w-8 h-8" />,
     color: '',
-    username: 'xlxwi',
-    hex: '#E3B341',
-    followerCount: '261.3K',
+    username: 'vilon',
+    hex: '#E50914',
+    followerCount: undefined,
     specialDetail: 'البث الأساسي والتفاعل المباشر'
 };
 
@@ -83,28 +80,27 @@ const EMAIL_ADDRESS = "";
 
 // زر "موقع خاص بك" — يفتح موقع HSG
 const OWN_SITE_URL = 'https://mohhsg.vercel.app/';
-const OWN_SITE_ICON = 'mohhsg-icon.png';
+const OWN_SITE_ICON = '/mohhsg-icon.png';
 
 const TRANSLATIONS = {
     en: {
         status: 'LIVE NOW', statusOffline: 'OFFLINE',
-        headerTitle: 'xlxwi STREAM HUB',
-        bio: 'Ali Al-Hashemi (xlxwi) — a content creator with the Level One clan, broadcasting here daily. Welcome.',
+        headerTitle: 'VILON STREAM HUB',
+        bio: 'Vilon — gaming, live streams, and community. Welcome to the official hub.',
         tags: ['Gaming', 'Just Chatting', 'Live Daily'],
-        footer: '© 2026 xlxwi. All Rights Reserved.',
+        footer: '© 2026 Vilon. All Rights Reserved.',
         poweredBy: 'POWERED BY HSG',
         watchLive: 'Watch Live', joinWhatsapp: 'Join WhatsApp',
         subOnly: 'SUB ONLY', dropsEnabled: 'DROPS ENABLED', noTags: 'No tags',
-        shareTitle: 'xlxwi Stream Hub', shareText: 'Check out xlxwi live on Kick!', copied: 'Link copied!',
+        shareTitle: 'Vilon Stream Hub', shareText: 'Check out Vilon live on Kick!', copied: 'Link copied!',
         contact: 'Contact & Business',
         lastSessionReport: 'Last session report', debriefTitle: 'Mission Debrief', debriefSub: 'Everything the last stream did, measured.', ago: 'Ago', duration: 'Duration',
         categoriesSpent: 'Categories in this stream', highlights: 'Stream highlights',
         socialsTitle: 'Social Arena', socialsSub: 'One hub — every platform. Pick your battlefield.',
-        supportTitle: 'Support Arena', supportSub: 'Every name here is written in gold. Your support keeps the stream alive.',
-        hallTitle: 'HALL OF LEGENDS', hallSub: 'Live top supporters',
+        supportTitle: 'Support Vilon', supportSub: 'Every name here helps keep Vilon streaming.',
         sourceStreamlabs: 'STREAMLABS', sourceDokan: 'DOKAN',
         modsTitle: 'Moderators',
-        tiersTitle: 'Special alert tiers', tiersClasico: 'Other alerts', pollLive: 'LIVE POLL',
+        tiersTitle: 'Special alert tiers', pollLive: 'LIVE POLL',
         theaterTitle: 'Live Theater', viewers: 'watching',
         theater: {
             live: 'LIVE', uptime: 'UPTIME', viewersNow: 'VIEWERS', catViewers: 'IN CATEGORY',
@@ -119,28 +115,27 @@ const TRANSLATIONS = {
         statsTotal: 'Total followers', statsHours: 'Watch hours', statsPlatforms: 'Platforms', statsStatus: 'Status',
         follow: 'Follow', open: 'Open', followers: 'followers',
         clan: 'CLAN',
-        ownSite: 'Want a website of your own?',
-        ownSiteBtn: 'Get your own site',
+        ownSite: 'Want your own website?',
+        ownSiteBtn: 'Request yours',
     },
     ar: {
         status: 'بث مباشر الآن', statusOffline: 'غير متصل حالياً',
-        headerTitle: 'مركز xlxwi للبث المباشر',
-        bio: 'علي الهاشمي (xlxwi) صانع محتوى في كلان لفل ون  يبث هنا يومياً — حياكم الله.',
+        headerTitle: 'مركز Vilon للبث المباشر',
+        bio: 'Vilon — ألعاب وبثوث مباشرة ومجتمع يجمعنا. حياكم الله.',
         tags: ['ألعاب', 'سوالف', 'بث يومي'],
-        footer: '© 2026 xlxwi. جميع الحقوق محفوظة.',
+        footer: '© 2026 Vilon. جميع الحقوق محفوظة.',
         poweredBy: 'بدعم من HSG',
         watchLive: 'شاهد البث', joinWhatsapp: 'انضم إلى الواتساب',
         subOnly: 'للمشتركين فقط', dropsEnabled: 'الجوائز مفعلة', noTags: 'لا يوجد وسوم',
-        shareTitle: 'مركز بث xlxwi', shareText: 'تابع بث xlxwi المباشر على كيك!', copied: 'تم نسخ الرابط!',
+        shareTitle: 'مركز بث Vilon', shareText: 'تابع بث Vilon المباشر على كيك!', copied: 'تم نسخ الرابط!',
         contact: 'للتواصل والإعلان',
         lastSessionReport: 'تقرير الجلسة الأخيرة', debriefTitle: 'خلاصة المهمة', debriefSub: 'كل ما قدّمه البث الأخير — بالأرقام.', ago: 'منذ', duration: 'المدة',
         categoriesSpent: 'الفئات التي تم بثها', highlights: 'لقطات ممتعة من البث',
         socialsTitle: 'ساحة التواصل', socialsSub: 'كل المنصات في مكان واحد — اختر ساحتك.',
-        supportTitle: 'ساحة الدعم', supportSub: 'كل اسم هنا مكتوب بالذهب. دعمك يخلي البث يستمر.',
-        hallTitle: 'قاعة الأساطير', hallSub: 'أعلى الداعمين المباشرين',
+        supportTitle: 'ادعم Vilon', supportSub: 'دعمك يساعد Vilon على مواصلة البث وصناعة المحتوى.',
         sourceStreamlabs: 'ستريم لابس', sourceDokan: 'دكان',
         modsTitle: 'المشرفون',
-        tiersTitle: 'مستويات الأليرتات الخاصة', tiersClasico: 'الأليرتات الأخرى', pollLive: 'تصويت مباشر',
+        tiersTitle: 'مستويات الأليرتات الخاصة', pollLive: 'تصويت مباشر',
         theaterTitle: 'مسرح البث المباشر', viewers: 'مشاهد',
         theater: {
             live: 'مباشر', uptime: 'مدة البث', viewersNow: 'المشاهدون', catViewers: 'في الفئة',
@@ -218,8 +213,8 @@ const ArenaBackground: React.FC = () => {
             g.fillRect(0, 0, size, size);
             return c;
         };
-        const spriteGold = makeSprite('rgba(247,227,174,0.95)', 'rgba(227,179,65,0.34)');
-        const spriteEmber = makeSprite('rgba(255,255,255,0.8)', 'rgba(194,30,58,0.22)');
+        const spriteGold = makeSprite('rgba(247,227,174,0.95)', 'rgba(229,9,20,0.34)');
+        const spriteEmber = makeSprite('rgba(255,255,255,0.8)', 'rgba(229,9,20,0.22)');
 
         const resize = () => {
             w = window.innerWidth;
@@ -286,19 +281,19 @@ const ArenaBackground: React.FC = () => {
         };
     }, []);
     return (
-        <div className="fixed inset-0 z-0 bg-[#120307] overflow-hidden" aria-hidden="true">
+        <div className="fixed inset-0 z-0 bg-[#080808] overflow-hidden" aria-hidden="true">
             <div className="absolute inset-0 responsive_bg opacity-90" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#120307]/34 via-[#1b0509]/52 to-[#120307]/92 md:from-[#120307]/50 md:via-[#1b0509]/62 md:to-[#120307]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/34 via-[#101010]/52 to-[#080808]/92 md:from-[#080808]/50 md:via-[#101010]/62 md:to-[#080808]" />
             <div className="absolute inset-0 grid-lines opacity-70" />
             {/* Glowing circles using radial gradients (no blur filter) — same look, much cheaper */}
             <div className="absolute -top-40 right-[-10%] w-[55vw] h-[55vw] max-w-[720px] max-h-[720px] rounded-full animate-aurora"
-                style={{ background: 'radial-gradient(circle, rgba(227,179,65,0.20) 0%, rgba(227,179,65,0.08) 38%, transparent 68%)' }} />
+                style={{ background: 'radial-gradient(circle, rgba(229,9,20,0.18) 0%, rgba(229,9,20,0.07) 38%, transparent 68%)' }} />
             <div className="absolute top-[30%] left-[-12%] w-[42vw] h-[42vw] max-w-[560px] max-h-[560px] rounded-full animate-aurora"
-                style={{ animationDelay: '-6s', background: 'radial-gradient(circle, rgba(110,27,43,0.42) 0%, rgba(110,27,43,0.16) 38%, transparent 68%)' }} />
+                style={{ animationDelay: '-6s', background: 'radial-gradient(circle, rgba(229,9,20,0.22) 0%, rgba(229,9,20,0.09) 38%, transparent 68%)' }} />
             <div className="absolute bottom-[-20%] right-[20%] w-[36vw] h-[36vw] max-w-[480px] max-h-[480px] rounded-full animate-aurora"
-                style={{ animationDelay: '-3s', background: 'radial-gradient(circle, rgba(247,227,174,0.10) 0%, rgba(247,227,174,0.04) 38%, transparent 68%)' }} />
+                style={{ animationDelay: '-3s', background: 'radial-gradient(circle, rgba(229,9,20,0.08) 0%, rgba(229,9,20,0.03) 38%, transparent 68%)' }} />
             <canvas ref={canvasRef} className="absolute inset-0 opacity-80" />
-            <div className="absolute inset-0 opacity-70 md:opacity-100 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,transparent_40%,rgba(18,3,7,0.65)_100%)]" />
+            <div className="absolute inset-0 opacity-70 md:opacity-100 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,transparent_40%,rgba(0,0,0,0.65)_100%)]" />
         </div>
     );
 };
@@ -334,36 +329,29 @@ const DeferredMount: React.FC<{ children: React.ReactNode; rootMargin?: string; 
     return <div ref={ref} className="h-full" style={show ? undefined : { minHeight }}>{show ? children : null}</div>;
 };
 
-/** خلية في شريط الهوية: معلومة نص، عنوان مجموعة، أو شخصية بصورة */
+/** خلية نصية في شريط الهوية */
 type MarqueeCell =
     | { kind: 'txt'; label: string; gold?: boolean }
-    | { kind: 'tag'; label: string }
-    | { kind: 'char'; img: string; name: string; role: string; tone: 'gold' | 'ice' };
+    | { kind: 'tag'; label: string };
 
 const Marquee: React.FC<{ lang: Language }> = ({ lang }) => {
     const ar = lang === 'ar';
     const cells: MarqueeCell[] = ar
         ? [
-            { kind: 'txt', label: 'علي الهاشمي', gold: true },
-            { kind: 'txt', label: '21 سنة' },
-            { kind: 'txt', label: 'الإمارات' },
-            { kind: 'txt', label: 'صانع محتوى مع لفل ون' },
-            { kind: 'tag', label: 'شخصيات قراند' },
-            { kind: 'char', img: 'char-scrab.webp', name: 'علي الهاشمي', role: 'مؤسس عصابة السكراب', tone: 'gold' },
-            { kind: 'char', img: 'char-iaa.webp', name: 'علي عبدالله', role: 'قطاع IAA الاستخباراتي', tone: 'ice' },
+            { kind: 'txt', label: 'VILON', gold: true },
+            { kind: 'txt', label: 'بث مباشر' },
+            { kind: 'txt', label: 'ألعاب وتحديات' },
+            { kind: 'txt', label: 'مجتمع Vilon' },
+            { kind: 'tag', label: 'تابعنا على منصاتنا' },
         ]
         : [
-            { kind: 'txt', label: 'ALI AL-HASHEMI', gold: true },
-            { kind: 'txt', label: 'AGE 21' },
-            { kind: 'txt', label: 'UAE' },
-            { kind: 'txt', label: 'CREATOR — LEVEL ONE' },
-            { kind: 'tag', label: 'GTA CHARACTERS' },
-            { kind: 'char', img: 'char-scrab.webp', name: 'Ali Al-Hashemi', role: 'Founder — Scrab Gang', tone: 'gold' },
-            { kind: 'char', img: 'char-iaa.webp', name: 'Ali Abdullah', role: 'IAA Intelligence Sector', tone: 'ice' },
+            { kind: 'txt', label: 'VILON', gold: true },
+            { kind: 'txt', label: 'LIVE STREAMS' },
+            { kind: 'txt', label: 'GAMES & CHALLENGES' },
+            { kind: 'txt', label: 'VILON COMMUNITY' },
+            { kind: 'tag', label: 'FOLLOW ON SOCIALS' },
         ];
-    // صورتان فقط (~5KB لكل واحدة) — التحميل المسبقي أرخص من دائرة فاضية تظهر
-    // لحظة دخول الشخصية الشاشة، لأن الكسول ما يجلب إلا بعد مسافة قريبة من الشريط.
-    // نصف المسار لازم يتجاوز عرض الشريط وإلا ظهر طرف فارغ عند اللفّ — ٦ مجموعات تكفي لأي شاشة
+    // نكرر المحتوى النصي لضمان استمرار حركة الشريط دون فراغ.
     const row = Array.from({ length: 6 }, () => cells).flat();
     return (
         <div className="hq-strip" dir={ar ? 'rtl' : 'ltr'} aria-hidden="true">
@@ -376,16 +364,6 @@ const Marquee: React.FC<{ lang: Language }> = ({ lang }) => {
                                 <span className="hq-tag-line" />
                                 {c.label}
                                 <span className="hq-tag-line" />
-                            </span>
-                        )}
-                        {c.kind === 'char' && (
-                            <span className={`hq-char hq-char-${c.tone}`}>
-                                <img src={c.img} alt="" width={28} height={28}
-                                    loading="eager" fetchPriority="high" decoding="async" />
-                                <span className="hq-char-body">
-                                    <span className="hq-char-name">{c.name}</span>
-                                    <span className="hq-char-role">{c.role}</span>
-                                </span>
                             </span>
                         )}
                         <span className="hq-dia" />
@@ -505,7 +483,7 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                 <div className="relative p-5 sm:p-8 md:p-10">
                     {/* header */}
                     <div className="flex flex-wrap items-center gap-3 mb-6 md:mb-8 animate-fade-in-up">
-                        <span className="w-2.5 h-2.5 rounded-full bg-gold shadow-[0_0_14px_#E3B341] animate-pulse shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-gold shadow-[0_0_14px_#E50914] animate-pulse shrink-0" />
                         <span className="text-[11px] font-black tracking-[0.35em] text-gold/50 uppercase">{t.lastSessionReport}</span>
                         <span className="ms-auto flex flex-wrap items-center gap-2">
                             <span className="inline-flex items-center gap-1.5 text-[10px] font-black px-3 py-1.5 rounded-full bg-white/[0.06] border border-gold/20 text-white/70">
@@ -522,11 +500,11 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                     <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-start">
                         <div className="[perspective:1200px] w-full lg:w-[380px] shrink-0 animate-fade-in-up" style={{ animationDelay: '80ms' }}>
                             <button type="button" onClick={playVod(data)}
-                                className="group relative block w-full text-start aspect-video rounded-2xl overflow-hidden border border-gold/30 bg-wine-950 shadow-[0_24px_60px_-16px_rgba(227,179,65,0.4)] [transform:rotateY(-7deg)_rotateX(2deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)] transition-transform duration-700">
+                                className="group relative block w-full text-start aspect-video rounded-2xl overflow-hidden border border-gold/30 bg-wine-950 shadow-[0_24px_60px_-16px_rgba(229,9,20,0.4)] [transform:rotateY(-7deg)_rotateX(2deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)] transition-transform duration-700">
                                 <img src={thumbnail} alt="Last Session" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-wine-950/85 via-black/10 to-transparent" />
                                 <span className="absolute top-3 start-3 text-[10px] font-black px-2.5 py-1 rounded-full bg-black/70 border border-gold/25 text-gold-light backdrop-blur">VOD</span>
-                                <span className="absolute inset-0 m-auto w-14 h-14 md:w-16 md:h-16 rounded-full bg-gold/20 backdrop-blur-md border border-gold/70 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-[0_0_36px_rgba(227,179,65,0.55)]">
+                                <span className="absolute inset-0 m-auto w-14 h-14 md:w-16 md:h-16 rounded-full bg-gold/20 backdrop-blur-md border border-gold/70 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-[0_0_36px_rgba(229,9,20,0.55)]">
                                     <svg className="w-6 h-6 text-gold-pale fill-current translate-x-[1px] rtl:-translate-x-[1px]" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                                 </span>
                                 <span className="absolute bottom-3 end-3 text-[10px] font-black px-2.5 py-1 rounded-lg bg-black/75 border border-gold/25 text-white" dir="ltr">{formatDuration(data.duration)}</span>
@@ -536,7 +514,7 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                                 </span>
                             </button>
                             <span onClick={playVod(data)} role="button"
-                                className="mt-3 w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-sm cursor-pointer shadow-[0_12px_30px_-10px_rgba(227,179,65,0.6)] active:scale-[0.98] transition-transform">
+                                className="mt-3 w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-sm cursor-pointer shadow-[0_12px_30px_-10px_rgba(229,9,20,0.6)] active:scale-[0.98] transition-transform">
                                 {L.watch}
                                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                             </span>
@@ -553,7 +531,7 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                                 {stats.map((s, i) => (
                                     <div key={i} className={`card-sheen relative overflow-hidden rounded-2xl border px-4 py-4 text-center backdrop-blur-md animate-fade-in-up ${s.crown ? 'border-gold/70' : s.hot ? 'bg-gold/[0.07] border-gold/30' : 'bg-white/[0.04] border-gold/15'}`}
                                         style={s.crown
-                                            ? { animationDelay: `${220 + i * 80}ms`, background: 'linear-gradient(150deg, #FFF3D6 0%, #E3B341 52%, #B8860B 100%)', boxShadow: '0 16px 34px -14px rgba(227,179,65,0.85), inset 0 1px 0 rgba(255,255,255,0.6)' }
+                                            ? { animationDelay: `${220 + i * 80}ms`, background: 'linear-gradient(150deg, #FFE5E5 0%, #E50914 52%, #9F0610 100%)', boxShadow: '0 16px 34px -14px rgba(229,9,20,0.85), inset 0 1px 0 rgba(255,255,255,0.6)' }
                                             : { animationDelay: `${220 + i * 80}ms` }}>
                                         <span className={`mx-auto w-8 h-8 rounded-xl flex items-center justify-center mb-2 ${s.crown ? 'bg-wine-950/15 text-wine-950' : s.hot ? 'bg-gold/15 text-gold-light' : 'bg-white/[0.07] text-white/60'}`}>{s.icon}</span>
                                         <p className={`text-lg sm:text-xl md:text-2xl font-black ${s.crown ? 'text-wine-950 [text-shadow:0_1px_0_rgba(255,255,255,0.45)]' : 'text-white'}`}>{s.value}</p>
@@ -578,9 +556,9 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                                                     <span className="tier-bar w-full max-w-[90px] rounded-t-lg border-x border-t relative overflow-hidden"
                                                         style={{
                                                             height: `${h}%`, animationDelay: `${i * 120}ms`,
-                                                            background: cur ? 'linear-gradient(to bottom, #E3B341, #E3B34155 60%, rgba(0,0,0,0.5))' : 'linear-gradient(to bottom, rgba(227,179,65,0.32), rgba(255,255,255,0.06))',
-                                                            borderColor: cur ? '#E3B34188' : 'rgba(255,255,255,0.15)',
-                                                            boxShadow: cur ? '0 0 22px -4px rgba(227,179,65,0.7)' : 'none',
+                                                            background: cur ? 'linear-gradient(to bottom, #E50914, #E5091455 60%, rgba(0,0,0,0.5))' : 'linear-gradient(to bottom, rgba(229,9,20,0.32), rgba(255,255,255,0.06))',
+                                                            borderColor: cur ? '#E5091488' : 'rgba(255,255,255,0.15)',
+                                                            boxShadow: cur ? '0 0 22px -4px rgba(229,9,20,0.7)' : 'none',
                                                         }}>
                                                         <span className="absolute top-0 inset-x-2 h-1 rounded-full bg-white/40 blur-[1px]" />
                                                     </span>
@@ -621,7 +599,7 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
                     {clips && clips.length > 0 && (
                         <div className="mt-8 md:mt-10 pt-7 border-t border-gold/[0.12] animate-fade-in-up" style={{ animationDelay: '680ms' }}>
                             <div className="flex items-center gap-2.5 mb-5">
-                                <span className="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_#E3B341]" />
+                                <span className="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_#E50914]" />
                                 <span className="text-[11px] font-black tracking-[0.25em] text-gold/55 uppercase">{t.highlights}</span>
                             </div>
                             <div className="grid grid-cols-3 gap-2 md:gap-4">
@@ -655,14 +633,14 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
 
 // --- Platform washes — كلها داخل عائلة الخمري/الذهر، بصمة المنصة بلون واحد خفيف ---
 const BRAND_GRADIENTS: Record<string, string> = {
-    KICK: 'linear-gradient(135deg, rgba(227,179,65,0.22), rgba(62,14,26,0.55) 55%, transparent)',
-    Snapchat: 'linear-gradient(135deg, rgba(227,179,65,0.14), rgba(46,10,18,0.52) 58%, transparent)',
-    Instagram: 'linear-gradient(135deg, rgba(194,30,58,0.22), rgba(62,14,26,0.5) 58%, transparent)',
-    TikTok: 'linear-gradient(135deg, rgba(194,30,58,0.17), rgba(46,10,18,0.52) 58%, transparent)',
+    KICK: 'linear-gradient(135deg, rgba(229,9,20,0.22), rgba(62,14,26,0.55) 55%, transparent)',
+    Snapchat: 'linear-gradient(135deg, rgba(229,9,20,0.14), rgba(46,10,18,0.52) 58%, transparent)',
+    Instagram: 'linear-gradient(135deg, rgba(229,9,20,0.22), rgba(62,14,26,0.5) 58%, transparent)',
+    TikTok: 'linear-gradient(135deg, rgba(229,9,20,0.17), rgba(46,10,18,0.52) 58%, transparent)',
     X: 'linear-gradient(135deg, rgba(255,247,236,0.11), rgba(27,5,9,0.55) 60%, transparent)',
-    WhatsApp: 'linear-gradient(135deg, rgba(227,179,65,0.16), rgba(46,10,18,0.52) 58%, transparent)',
-    Discord: 'linear-gradient(135deg, rgba(227,179,65,0.14), rgba(62,14,26,0.52) 58%, transparent)',
-    YouTube: 'linear-gradient(135deg, rgba(194,30,58,0.19), rgba(46,10,18,0.52) 58%, transparent)',
+    WhatsApp: 'linear-gradient(135deg, rgba(229,9,20,0.16), rgba(46,10,18,0.52) 58%, transparent)',
+    Discord: 'linear-gradient(135deg, rgba(229,9,20,0.14), rgba(62,14,26,0.52) 58%, transparent)',
+    YouTube: 'linear-gradient(135deg, rgba(229,9,20,0.19), rgba(46,10,18,0.52) 58%, transparent)',
 };
 
 // --- Social Card — premium edition (same data + behavior) ---
@@ -750,17 +728,18 @@ const SocialCard: React.FC<{
                             {launching ? 'LAUNCHING…' : social.name}
                         </span>
                         {featured && (
-                            <span className="inline-flex items-center gap-1 text-[9px] font-black px-2 py-[3px] rounded-full bg-[#E3B341]/15 border border-[#E3B341]/45 text-[#E3B341] tracking-[0.14em]">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#E3B341] animate-pulse" />MAIN STAGE
+                            <span className="inline-flex items-center gap-1 text-[9px] font-black px-2 py-[3px] rounded-full bg-[#E50914]/15 border border-[#E50914]/45 text-[#E50914] tracking-[0.14em]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] animate-pulse" />MAIN STAGE
                             </span>
                         )}
                     </div>
                     <p className={`font-black text-white truncate leading-tight mt-0.5 ${featured ? 'text-[17px] sm:text-[22px] lg:text-2xl' : 'text-[13px] sm:text-[15px] lg:text-[17px]'}`} dir="ltr">{social.username}</p>
                     <div className="flex items-center gap-1 sm:gap-1.5 mt-1 min-w-0">
                         {!featured && social.followerCount && (
-                            <span className={`inline-flex items-center gap-1 shrink-0 text-[10px] sm:text-[11px] font-black text-white/85 ${social.name === 'Snapchat' ? 'blur-[3px] select-none' : ''}`} dir="ltr">
+                            <span className="inline-flex items-center gap-1 shrink-0 text-[10px] sm:text-[11px] font-black text-white/85" dir="ltr" aria-label={social.followerCountIsFake ? (lang === 'ar' ? 'العدد غير متاح' : 'Count unavailable') : undefined}>
                                 <svg className="w-3 h-3 text-white/40" fill="currentColor" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" /></svg>
-                                {social.followerCount}
+                                <span aria-hidden={social.followerCountIsFake} className={social.followerCountIsFake ? 'blur-[4px] select-none' : ''}>{social.followerCount}</span>
+                                <span className="text-white/40 font-semibold">{social.followerCountLabel ? social.followerCountLabel[lang] : (lang === 'ar' ? 'متابع' : 'followers')}</span>
                             </span>
                         )}
                         {social.specialDetail && <span className="text-[10px] sm:text-[11px] text-white/40 font-medium truncate">{social.specialDetail}</span>}
@@ -783,7 +762,7 @@ const SocialCard: React.FC<{
                     <div className="h-px bg-gradient-to-l from-transparent via-gold/30 to-transparent" />
                     {status && (
                         <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2">
-                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${live ? 'bg-[#C21E3A] animate-pulse shadow-[0_0_8px_rgba(194,30,58,0.9)]' : 'bg-gold/60'}`} />
+                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${live ? 'bg-[#E50914] animate-pulse shadow-[0_0_8px_rgba(229,9,20,0.9)]' : 'bg-gold/60'}`} />
                             <span className="text-[10.5px] sm:text-[11.5px] font-black text-white/70 truncate">{status}</span>
                         </div>
                     )}
@@ -802,8 +781,8 @@ const SocialCard: React.FC<{
             {/* شريط الطلب السفلي: يوضح حالة الدخول ويملأ بقية الارتفاع */}
             {featured && (
                 <div className="relative mt-auto pt-2.5 px-2.5 sm:px-4 lg:px-5 pb-3 sm:pb-4 lg:pb-5">
-                    <div className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-[13px] sm:text-[15px] shadow-[0_10px_28px_-10px_rgba(227,179,65,0.75)] transition-transform duration-300 group-hover:scale-[1.02]">
-                        <span className={`w-2 h-2 rounded-full shrink-0 ${live ? 'bg-[#C21E3A] animate-pulse shadow-[0_0_8px_rgba(194,30,58,0.9)]' : 'bg-wine-950/45'}`} />
+                    <div className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-[13px] sm:text-[15px] shadow-[0_10px_28px_-10px_rgba(229,9,20,0.75)] transition-transform duration-300 group-hover:scale-[1.02]">
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${live ? 'bg-[#E50914] animate-pulse shadow-[0_0_8px_rgba(229,9,20,0.9)]' : 'bg-wine-950/45'}`} />
                         {live
                             ? (lang === 'ar' ? 'الآن مباشر — ادخل البث' : 'LIVE NOW — JOIN IN')
                             : (lang === 'ar' ? 'ادخل القناة' : 'OPEN CHANNEL')}
@@ -820,9 +799,9 @@ const SocialCard: React.FC<{
             onTouchStart={() => setPressed(true)} onTouchEnd={() => setPressed(false)}
             style={{ animationDelay: `${Math.min(index * 60, 400)}ms` }}
             className={`group relative block h-full animate-fade-in-up select-none rounded-[22px] ${launching ? 'z-40' : ''}`}
-            title={`${social.name} - xlxwi Official`} aria-label={lang === 'ar' ? `تابع xlxwi على ${social.name}` : `Visit xlxwi on ${social.name}`}>
+            title={`${social.name} - vilon Official`} aria-label={lang === 'ar' ? `تابع vilon على ${social.name}` : `Visit vilon on ${social.name}`}>
             {featured ? (
-                <div className="h-full rounded-[24px] p-[1.5px] bg-gradient-to-l from-gold-light via-gold/50 to-crimson/70 shadow-[0_0_35px_rgba(227,179,65,0.22)]">
+                <div className="h-full rounded-[24px] p-[1.5px] bg-gradient-to-l from-gold-light via-gold/50 to-crimson/70 shadow-[0_0_35px_rgba(229,9,20,0.22)]">
                     <div className="h-full rounded-[22.5px] bg-wine-950">{card}</div>
                 </div>
             ) : (
@@ -835,60 +814,18 @@ const SocialCard: React.FC<{
     );
 };
 
-// ============ SUPPORTERS — live tip leaderboard (Streamlabs + Dokan), royal gold ============
-type Supporter = { id: number; name: string; amount: number; currency: string; message?: string; source: string; created_at: string };
-
-const rankRing = (rank: number): string => {
-    if (rank === 1) return 'conic-gradient(from 200deg, #FFF3D6, #B8860B, #F7E3AE, #8A5E12, #FFF3D6)';
-    if (rank === 2) return 'conic-gradient(from 200deg, #E9EDF2, #7C8794, #FFFFFF, #7C8794, #E9EDF2)';
-    if (rank === 3) return 'conic-gradient(from 200deg, #E8A87C, #8A4B22, #F3C9A6, #8A4B22, #E8A87C)';
-    return 'conic-gradient(from 200deg, #E3B341, #3E0E1A, rgba(227,179,65,0.45), #3E0E1A, #E3B341)';
-};
-
-const RankAvatar: React.FC<{ name: string; rank: number; size: string }> = ({ name, rank, size }) => {
-    const initial = (name || '?').trim().charAt(0).toUpperCase();
-    return (
-        <span className={`relative ${size} rounded-full p-[2.5px] shrink-0 block`} style={{ background: rankRing(rank) }}>
-            <span className="w-full h-full rounded-full bg-wine-950 flex items-center justify-center font-black text-gold-pale">{initial}</span>
-        </span>
-    );
-};
-
-// Rank plate — gold foil stamped on wine
-const RankBadge: React.FC<{ rank: number; big?: boolean }> = ({ rank, big = false }) => (
-    <span
-        className={`${big ? 'w-12 h-12 text-xl' : 'w-9 h-9 text-base sm:w-11 sm:h-11 sm:text-lg'} rounded-xl font-gaming shrink-0 flex items-center justify-center text-wine-950`}
-        dir="ltr"
-        style={{
-            background: 'linear-gradient(150deg, #FFF3D6 0%, #E3B341 42%, #B8860B 72%, #F7E3AE 100%)',
-            textShadow: '0 1px 0 rgba(255,255,255,0.45)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -3px 0 rgba(0,0,0,0.35), 0 6px 16px -6px rgba(227,179,65,0.75)',
-        }}
-    >
-        {rank}
-    </span>
-);
-
 // Special alert tiers — سلّم أعمدة معدنية: ارتفاع العمود هو قوّة الأليرت، والمبلغ فوقه
 type Tier = { v: number; c: string; h: number };
 const TIERS: Tier[] = [
     { v: 50, c: '#BE7B3E', h: 30 },
     { v: 100, c: '#C8CED6', h: 40 },
-    { v: 200, c: '#E3B341', h: 50 },
+    { v: 200, c: '#E50914', h: 50 },
     { v: 300, c: '#57B6D9', h: 62 },
     { v: 500, c: '#A25AD6', h: 75 },
     { v: 1000, c: '#C9304C', h: 88 },
 ];
 
-// Clásico editions — شعارات مخصّصة. w/h مضبوطة على نسبة كل SVG: ملف مدريد فيه
-// هوامش شفافة فوق وتحت (viewBox أصغر من width/height)، فلولاه يظهر أصغر من الباركا.
-type Special = { v: number; c: string; img: string; ar: string; en: string; w: number; h: number };
-const SPECIALS: Special[] = [
-    { v: 88, c: '#D6E2EA', img: 'real-madrid-2.svg', ar: 'مدريد', en: 'MADRID', w: 54, h: 106 },
-    { v: 94, c: '#B4264A', img: 'fc-barcelona.svg', ar: 'برشلونة', en: 'BARCELONA', w: 70, h: 70 },
-];
-
-const AlertTiers: React.FC<{ title: string; note: string; clasico: string; lang: Language }> = ({ title, note, clasico, lang }) => {
+const AlertTiers: React.FC<{ title: string; note: string; lang: Language }> = ({ title, note, lang }) => {
     const ar = lang === 'ar';
     return (
         <div className="mt-6 rounded-[26px] border border-gold/15 bg-wine-950/70 px-4 py-6 sm:px-6 md:px-7 md:py-7 overflow-hidden">
@@ -906,7 +843,7 @@ const AlertTiers: React.FC<{ title: string; note: string; clasico: string; lang:
                     const top = i === TIERS.length - 1;
                     const usd = tr.v.toLocaleString('en-US');
                     return (
-                        <a key={tr.v} href="https://streamlabs.com/xlxwi/tip" target="_blank" rel="noopener noreferrer"
+                        <a key={tr.v} href="https://creators.sa/vilon" target="_blank" rel="noopener noreferrer"
                             className="tier-col"
                             style={{ '--tc': tr.c, '--h': `${tr.h}%`, animationDelay: `${i * 85}ms` } as React.CSSProperties}
                             title={ar ? `أليرت ${usd} دولار` : `${usd} dollar alert`}
@@ -919,35 +856,6 @@ const AlertTiers: React.FC<{ title: string; note: string; clasico: string; lang:
                             </span>
                             <span className="tier-plinth" aria-hidden="true" />
                         </a>
-                    );
-                })}
-            </div>
-            <div className="tier-duel-head">
-                <span className="tier-head-line" aria-hidden="true" />
-                <p className="text-center text-[10px] md:text-[11px] font-black text-gold/55 tracking-[0.3em] uppercase">{clasico}</p>
-                <span className="tier-head-line" aria-hidden="true" />
-            </div>
-            <div className="tier-duel">
-                {SPECIALS.map((sp, i) => {
-                    const usd = sp.v.toLocaleString('en-US');
-                    const name = ar ? sp.ar : sp.en;
-                    return (
-                        <React.Fragment key={sp.img}>
-                            {i > 0 && <span className="tier-clash" aria-hidden="true"><b>×</b></span>}
-                            <a href="https://streamlabs.com/xlxwi/tip" target="_blank" rel="noopener noreferrer"
-                                className="tier-crest" style={{ '--tc': sp.c } as React.CSSProperties}
-                                title={ar ? `أليرت ${name} ${usd} دولار` : `${name} ${usd} dollar alert`}
-                                aria-label={ar ? `أليرت ${name} ${usd} دولار` : `${name} alert ${usd} dollars`}>
-                                <span className="tier-crest-mark" aria-hidden="true">
-                                    <img src={sp.img} alt="" width={sp.w} height={sp.h} loading="lazy" decoding="async"
-                                        style={{ width: sp.w, height: sp.h }} />
-                                </span>
-                                <span className="tier-crest-text">
-                                    <span className="tier-crest-amount font-heading" dir="ltr"><i>$</i>{usd}</span>
-                                    <span className="tier-crest-name">{name}</span>
-                                </span>
-                            </a>
-                        </React.Fragment>
                     );
                 })}
             </div>
@@ -1002,7 +910,7 @@ const DonateGate: React.FC<{
                         <div className="flex items-center gap-4 mt-4 [transform:translateZ(34px)]">
                             <span className="relative w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-[20px] flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
                                 style={markImg
-                                    ? { background: `radial-gradient(115% 115% at 50% 8%, #42101D 0%, #1B0509 58%, #0C0205 100%)`, border: `1.5px solid ${color}88`, boxShadow: `0 14px 30px -10px ${color}77, inset 0 1px 0 rgba(255,243,214,0.22), inset 0 0 22px -6px ${color}55` }
+                                    ? { background: `radial-gradient(115% 115% at 50% 8%, #42101D 0%, #101010 58%, #0C0205 100%)`, border: `1.5px solid ${color}88`, boxShadow: `0 14px 30px -10px ${color}77, inset 0 1px 0 rgba(255,243,214,0.22), inset 0 0 22px -6px ${color}55` }
                                     : { background: `linear-gradient(160deg, ${color}, ${color}88)`, border: `1.5px solid ${color}`, boxShadow: `0 14px 30px -10px ${color}88, inset 0 1px 0 rgba(255,255,255,0.4)` }}>
                                 {markImg
                                     ? <img src={markImg} alt={`${title} logo`} className="absolute inset-0 w-full h-full object-contain p-[8%] drop-shadow-[0_5px_12px_rgba(0,0,0,0.65)]" loading="lazy" />
@@ -1023,155 +931,49 @@ const DonateGate: React.FC<{
     );
 };
 
-const SupportArena: React.FC<{ lang: Language; supporters: Supporter[] }> = ({ lang, supporters }) => {
+const SupportArena: React.FC<{ lang: Language }> = ({ lang }) => {
     const t = TRANSLATIONS[lang] as any;
-    const [source, setSource] = useState<TipSource>('streamlabs');
-    const [tab, setTab] = useState<TipInterval>('all');
-    const [board, setBoard] = useState<TipDonor[] | null>(null);
-    useEffect(() => {
-        let dead = false;
-        setBoard(null);
-        getTipLeaderboard(source, tab).then(list => {
-            if (dead) return;
-            if (list.length) setBoard(list);
-            else setBoard(supporters.slice(0, 10).map((s, i) => ({ name: s.name, rank: i + 1 })));
-        }).catch(() => { if (!dead) setBoard([]); });
-        return () => { dead = true; };
-    }, [source, tab, supporters]);
-    const top3 = (board || []).slice(0, 3);
-    const rows = (board || []).slice(3);
-    const podiumOrder = top3.length >= 3 ? [top3[1], top3[0], top3[2]] : top3;
-    const stepH = ['h-[74px] sm:h-[92px]', 'h-[104px] sm:h-[128px]', 'h-[58px] sm:h-[72px]'];
-    const tabs: { id: TipInterval; ar: string; en: string }[] = [
-        { id: 'week', ar: 'أسبوعي', en: 'WEEKLY' },
-        { id: 'month', ar: 'شهري', en: 'MONTHLY' },
-        { id: 'all', ar: 'الكل', en: 'ALL TIME' },
-    ];
-    const sources: { id: TipSource; ar: string; en: string; mark: string }[] = [
-        { id: 'streamlabs', ar: t.sourceStreamlabs, en: 'STREAMLABS', mark: 'streamlabs-mark.webp' },
-        { id: 'dokan', ar: t.sourceDokan, en: 'DOKAN', mark: 'dokan-mark.webp' },
-    ];
     return (
         <div className="w-full">
-            {/* gates — true brand identities from official logos */}
+            {/* Creators.sa support — بطاقة عريضة مستوحاة من التصميم المرجعي */}
             <div className="relative">
-                <div className="absolute -top-10 right-0 w-64 h-64 rounded-full animate-aurora pointer-events-none" aria-hidden="true"
-                    style={{ background: 'radial-gradient(circle, rgba(227,179,65,0.18) 0%, rgba(227,179,65,0.07) 40%, transparent 68%)' }} />
-                <div className="absolute -bottom-10 left-0 w-72 h-72 rounded-full animate-aurora pointer-events-none" style={{ animationDelay: '-7s', background: 'radial-gradient(circle, rgba(194,30,58,0.24) 0%, rgba(194,30,58,0.09) 40%, transparent 68%)' }} aria-hidden="true" />
-                {/* locked direction: Streamlabs always right, Dokan always left */}
-                <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5" dir="rtl">
-                    <DonateGate lang={lang} title="STREAMLABS" url="https://streamlabs.com/xlxwi/tip" color="#E3B341" markImg="streamlabs-gate.webp"
-                        label={lang === 'en' ? 'PAYPAL • TIP' : 'ستريم لابس'} secure={lang === 'en' ? 'SECURE' : 'آمن'} cta={lang === 'en' ? 'Support the stream' : 'ادعم البث'} />
-                    <DonateGate lang={lang} title="DOKAN" url="https://tip.dokan.sa/xlxwi" color="#C21E3A" color2="#E3B341" markImg="dokan-gate.webp"
-                        label={lang === 'en' ? 'DOKAN • TIP' : 'دكان • دعم'}
-                        secure={lang === 'en' ? 'SECURE' : 'آمن'} cta={lang === 'en' ? 'Donate via Dokan' : 'ادعم عبر دكان'} />
-                </div>
-            </div>
-
-            {/* hall of legends — live leaderboard, names + rank only */}
-            <div className="mt-6 md:mt-8 rounded-[26px] border border-gold/15 bg-wine-950/95 overflow-hidden">
-                <div className="h-[3px] bg-gradient-to-l from-gold-pale via-gold to-crimson" />
-                <div className="p-5 sm:p-7">
-                    <div className="text-center mb-5">
-                        <p className={`text-3xl sm:text-4xl leading-tight gold-foil ${lang === 'en' ? 'font-gaming tracking-wide' : 'font-heading font-black'}`} dir={lang === 'en' ? 'ltr' : 'rtl'}>
-                            {lang === 'en' ? 'HALL OF LEGENDS' : t.hallTitle}
+                <div className="absolute -inset-5 rounded-[36px] bg-[#E50914]/10 blur-2xl pointer-events-none" aria-hidden="true" />
+                <a href="https://creators.sa/vilon" target="_blank" rel="noopener noreferrer"
+                    className="group relative grid grid-cols-1 md:grid-cols-[112px_minmax(0,1fr)_220px] items-center gap-5 md:gap-8 overflow-hidden rounded-[28px] border border-[#ff3948]/35 bg-[linear-gradient(110deg,rgba(113,10,24,0.64),rgba(29,8,13,0.58)_52%,rgba(91,9,22,0.68))] px-5 py-7 sm:px-8 sm:py-9 md:min-h-[246px] shadow-[0_24px_65px_rgba(0,0,0,0.38)] backdrop-blur-2xl transition-all duration-300 hover:border-[#ff3948]/60 hover:shadow-[0_24px_70px_rgba(229,9,20,0.2)]"
+                    dir="rtl">
+                    <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"
+                        style={{ background: 'radial-gradient(ellipse at 78% 10%, rgba(229,9,20,0.28), transparent 48%), radial-gradient(ellipse at 10% 100%, rgba(116,11,27,0.24), transparent 54%)' }} />
+                    <div className="relative order-1 flex justify-center md:justify-start md:pr-1">
+                        <span className="relative flex h-[88px] w-[88px] sm:h-[104px] sm:w-[104px] items-center justify-center overflow-hidden rounded-[24px] border border-[#ff3948]/40 bg-black/40 shadow-[0_0_36px_rgba(229,9,20,0.22)] transition-transform duration-500 group-hover:scale-[1.04]">
+                            <img src="/creators-vilon.png" alt="Vilon" className="h-full w-full object-cover opacity-55 mix-blend-screen" loading="lazy" decoding="async" />
+                            <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-white/[0.04]" />
+                        </span>
+                    </div>
+                    <div className="relative order-2 min-w-0 text-center md:text-right md:pr-1">
+                        <div className="mb-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                            <span className="rounded-full border border-[#ff3948]/35 bg-[#E50914]/10 px-3 py-1 text-[9px] font-black tracking-[0.18em] text-[#ff7880]">CREATORS.SA</span>
+                            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] font-bold text-white/55">{lang === 'ar' ? 'بوابة الدعم الرسمية' : 'OFFICIAL SUPPORT'}</span>
+                        </div>
+                        <h3 className="font-black text-white text-3xl sm:text-4xl md:text-[42px] leading-none tracking-tight drop-shadow-[0_3px_18px_rgba(0,0,0,0.45)]" dir="ltr">CREATORS.SA</h3>
+                        <p className="mx-auto mt-3 max-w-2xl text-xs sm:text-sm font-medium leading-7 text-white/65 md:mx-0">
+                            {lang === 'ar' ? 'ادعم Vilon عبر منصة Creators.sa — دعمك يساهم في تطوير البث والفعاليات.' : 'Support Vilon through Creators.sa — your support helps grow the stream and community events.'}
                         </p>
-                        <p className="text-xs sm:text-sm font-black text-gold/45 mt-1.5">{t.hallSub}</p>
-                    </div>
-
-                    {/* source tabs — نفس الوجو، مرقّعة على طراز مربعات الدعم */}
-                    <div className="flex justify-center mb-3">
-                        <div className="inline-flex rounded-2xl border border-gold/20 bg-gradient-to-b from-black/65 to-wine-950/80 p-1.5 gap-1.5 shadow-[inset_0_1px_0_rgba(255,243,214,0.08)]" role="tablist" aria-label="Leaderboard source">
-                            {sources.map(sr => {
-                                const on = source === sr.id;
-                                return (
-                                    <button key={sr.id} role="tab" aria-selected={on} onClick={() => setSource(sr.id)}
-                                        className={`inline-flex items-center gap-2.5 px-3.5 sm:px-5 py-2 rounded-xl text-[11px] sm:text-xs font-black tracking-widest uppercase transition-all duration-300 active:scale-95 ${on ? 'text-wine-950' : 'text-white/50 hover:text-gold-light'}`}
-                                        style={on ? { background: 'linear-gradient(150deg, #FFF3D6, #E3B341 55%, #B8860B)', boxShadow: '0 8px 24px -8px rgba(227,179,65,0.9), inset 0 1px 0 rgba(255,255,255,0.55)' } : undefined}>
-                                        <span className={`w-[26px] h-[26px] rounded-[9px] overflow-hidden shrink-0 transition-all duration-300 ${on ? 'ring-[1.5px] ring-wine-950/50 shadow-[0_0_16px_-2px_rgba(255,243,214,0.85)]' : 'ring-1 ring-gold/25 opacity-80 hover:opacity-100'}`}>
-                                            <img src={sr.mark} alt="" aria-hidden="true" loading="lazy" className="w-full h-full object-cover" />
-                                        </span>
-                                        {lang === 'en' ? sr.en : sr.ar}
-                                    </button>
-                                );
-                            })}
+                        <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
+                            {['Visa / Mastercard', 'STC Pay', 'مدى', 'Apple Pay'].map(method => <span key={method} className="rounded-lg border border-white/10 bg-black/20 px-2.5 py-1 text-[9px] font-bold text-white/45">{method}</span>)}
                         </div>
                     </div>
-
-                    {/* interval tabs */}
-                    <div className="flex justify-center mb-6">
-                        <div className="inline-flex rounded-2xl border border-gold/15 bg-black/50 p-1 gap-1" role="tablist" aria-label="Leaderboard interval">
-                            {tabs.map(tb => {
-                                const on = tab === tb.id;
-                                return (
-                                    <button key={tb.id} role="tab" aria-selected={on} onClick={() => setTab(tb.id)}
-                                        className={`px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 active:scale-95 ${on ? 'text-wine-950' : 'text-white/55 hover:text-white'}`}
-                                        style={on ? { background: 'linear-gradient(150deg, #F7E3AE, #E3B341 55%, #B8860B)', boxShadow: '0 6px 20px -6px rgba(227,179,65,0.8)' } : undefined}>
-                                        {lang === 'en' ? tb.en : tb.ar}
-                                    </button>
-                                );
-                            })}
-                        </div>
+                    <div className="relative order-3 flex flex-col items-center gap-2 md:items-stretch md:pl-1">
+                        <span className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-[#ff858c]/40 bg-gradient-to-br from-[#ff747c] via-[#E50914] to-[#a30713] px-3 sm:px-4 text-sm font-black text-white whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(229,9,20,0.8)] transition-all group-hover:brightness-110 group-hover:-translate-y-0.5">
+                            <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z" /></svg>
+                            <span>{lang === 'ar' ? 'ادعم Vilon الآن' : 'Support Vilon'}</span>
+                            <svg className={`h-4 w-4 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                        </span>
+                        <span className="text-[10px] font-bold text-white/35" dir="ltr">creators.sa/vilon</span>
                     </div>
-
-                    {board === null ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3" aria-hidden="true">
-                            {Array.from({ length: 6 }).map((_, i) => (
-                                <div key={i} className="flex items-center gap-3 rounded-2xl border border-gold/[0.12] bg-white/[0.02] p-3 animate-pulse">
-                                    <span className="w-11 h-11 rounded-xl bg-gradient-to-l from-gold/30 via-gold/10 to-crimson/25" />
-                                    <span className="h-4 rounded-lg bg-white/10 flex-1" />
-                                </div>
-                            ))}
-                        </div>
-                    ) : board.length > 0 ? (
-                        <div key={`${source}-${tab}`}>
-                            {/* static 3D podium — names only */}
-                            <div className="flex items-end justify-center gap-2 sm:gap-5 [perspective:800px] mb-6" dir="ltr">
-                                {podiumOrder.map((d, i) => {
-                                    const rank = i === 1 ? 1 : i === 0 ? 2 : 3;
-                                    return (
-                                        <div key={`${source}-${tab}-${d.rank}-${d.name}`} className="flex flex-col items-center w-[30%] max-w-[190px] animate-fade-in-up" style={{ animationDelay: `${i * 90}ms` }}>
-                                            <RankAvatar name={d.name} rank={d.rank} size={rank === 1 ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11 sm:w-14 sm:h-14'} />
-                                            <p className="text-white font-black text-xs sm:text-sm truncate max-w-full mt-2" dir="auto">{d.name}</p>
-                                            <div className={`${stepH[i]} w-full mt-2 rounded-t-xl border-x border-t border-gold/20 relative overflow-hidden [transform:rotateX(8deg)] origin-bottom`}
-                                                style={{ background: rank === 1
-                                                    ? 'linear-gradient(to bottom, rgba(227,179,65,0.42), rgba(184,134,11,0.14) 60%, rgba(0,0,0,0.4))'
-                                                    : 'linear-gradient(to bottom, rgba(194,30,58,0.30), rgba(227,179,65,0.16) 60%, rgba(0,0,0,0.4))' }}>
-                                                <div className="absolute inset-0 bg-gradient-to-b from-white/[0.08] to-transparent" />
-                                                <span className="absolute inset-0 flex items-start justify-center pt-2 font-gaming text-2xl sm:text-3xl text-gold/45" dir="ltr">{d.rank}</span>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                            {/* ranks wall — name + rank only, 2×2 on mobile */}
-                            {rows.length > 0 && (
-                                <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                                    {rows.map((d, i) => (
-                                        <div key={`${source}-${tab}-${d.rank}-${d.name}`}
-                                            className="group flex items-center gap-2 sm:gap-3 rounded-2xl border border-gold/[0.14] bg-white/[0.03] p-2.5 sm:p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/55 hover:shadow-[0_14px_36px_-12px_rgba(227,179,65,0.45)] animate-fade-in-up"
-                                            style={{ animationDelay: `${Math.min(i * 60, 420)}ms` }}>
-                                            <RankBadge rank={d.rank} />
-                                            <p className="flex-1 min-w-0 text-xs sm:text-[15px] font-black text-white truncate" dir="auto">{d.name}</p>
-                                            <span className="hidden sm:block text-[9px] font-black tracking-[0.2em] text-gold/35 uppercase shrink-0" dir="ltr">RANK #{d.rank}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    ) : (
-                        <div className="rounded-2xl border border-dashed border-gold/35 bg-gold/[0.04] p-6 sm:p-8 text-center">
-                            <div className="mx-auto w-16 h-16 rounded-[20px] bg-gradient-to-b from-gold/25 to-crimson/10 border border-gold/40 flex items-center justify-center">
-                                <svg className="w-8 h-8 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}><path strokeLinecap="round" strokeLinejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4zm0 0H4v2a3 3 0 003 3m10-5h3v2a3 3 0 01-3 3" /></svg>
-                            </div>
-                            <p className="text-white font-black mt-4">{lang === 'en' ? 'Be the first legend' : 'كن أول أسطورة تدعم البث'}</p>
-                            <p className="text-white/40 text-xs font-medium mt-1">{lang === 'en' ? 'Your name will be written in gold' : 'اسمك سيُكتب هنا بالذهب'}</p>
-                        </div>
-                    )}
-                </div>
+                </a>
             </div>
 
-            <AlertTiers lang={lang} title={t.tiersTitle} clasico={t.tiersClasico} note={lang === 'en' ? 'Donations are non-refundable' : 'التبرعات غير قابلة للاسترداد'} />
+            <AlertTiers lang={lang} title={t.tiersTitle} note={lang === 'en' ? 'Donations are non-refundable' : 'التبرعات غير قابلة للاسترداد'} />
         </div>
     );
 };
@@ -1184,12 +986,7 @@ export default function App() {
 
     /* الأرقام مبدوءة على آخر قراءة موثّقة: كرت ما يطلع فاضي أبداً — لا قبل
        وصول الرد ولا لو فشل (إنستغرام يحجب عناوين السحابة كثيراً). */
-    const [socialStats, setSocialStats] = useState<Record<string, string>>({
-        'KICK': formatFollowerCount(FALLBACK.kick!), 'Snapchat': formatFollowerCount(FALLBACK.snapchat!),
-        'Instagram': formatFollowerCount(FALLBACK.instagram!), 'TikTok': formatFollowerCount(FALLBACK.tiktok!),
-        'X': formatFollowerCount(FALLBACK.twitter!), 'WhatsApp': formatFollowerCount(FALLBACK.whatsapp!),
-        'Discord': formatFollowerCount(FALLBACK.discord!)
-    });
+    const [socialStats, setSocialStats] = useState<Record<string, string>>({});
     /** الأرقام الخام لكل منصة — تُجمع في "مجموع المتابعين" بالمربع الأول */
     const [socialRaw, setSocialRaw] = useState<Record<string, number>>({});
     const [clanHours, setClanHours] = useState(0);
@@ -1200,7 +997,6 @@ export default function App() {
     const [lastSession, setLastSession] = useState<any>(null);
     const [pastSessions, setPastSessions] = useState<any[]>([]);
     const [clips, setClips] = useState<any[]>([]);
-    const [supporters, setSupporters] = useState<any[]>([]);
 
     const [visitorCount, setVisitorCount] = useState(0);
     const [activePoll, setActivePoll] = useState<any>(null);
@@ -1240,7 +1036,15 @@ export default function App() {
 
             const seo = seoRes.data;
             if (seo) {
-                document.title = seo.title || "xlxwi Stream Hub";
+                const defaultTitle = 'Vilon | ستريمر أكاي شويتشي وقراند وMT RP';
+                const defaultDescription = 'تابع Vilon، ستريمر وصانع محتوى ألعاب، في بثوث أكاي شويتشي وقراند وMT RP. شاهد أحدث البثوث والتسجيلات واللقطات، وتابع حساباته الرسمية.';
+                const hasCurrentTopics = (value: string) => /أكاي شويتشي|اكاي سويتشي|Akai Shuichi/i.test(value || '')
+                    && /قراند|Grand Theft Auto/i.test(value || '')
+                    && /MT\s*RP/i.test(value || '')
+                    && !/\b(?:IAA|CIA|SSF)\b/i.test(value || '');
+                const title = hasCurrentTopics(seo.title) ? seo.title : defaultTitle;
+                const description = hasCurrentTopics(seo.description) ? seo.description : defaultDescription;
+                document.title = title;
                 const setMeta = (name: string, content: string, isProperty = false) => {
                     if (!content) return;
                     const attr = isProperty ? 'property' : 'name';
@@ -1248,10 +1052,16 @@ export default function App() {
                     if (!meta) { meta = document.createElement('meta'); meta.setAttribute(attr, name); document.head.appendChild(meta); }
                     meta.setAttribute('content', content);
                 };
-                setMeta('description', seo.description);
-                setMeta('keywords', seo.keywords || 'xlxwi, علي الهاشمي, كلان ليفل ون, Kick, Streamer');
-                setMeta('og:title', seo.title, true);
-                setMeta('og:description', seo.description, true);
+                const storedKeywords = String(seo.keywords || '').split(/[,،]/)
+                    .map((keyword: string) => keyword.trim())
+                    .filter((keyword: string) => keyword && !/\b(?:IAA|CIA|SSF)\b/i.test(keyword));
+                const keywords = [...new Set([...storedKeywords, 'Vilon', 'Akai Shuichi', 'أكاي شويتشي', 'اكاي سويتشي', 'قراند', 'Grand Theft Auto', 'MT RP', 'streamer', 'ستريمر', 'Kick'])].join(', ');
+                setMeta('description', description);
+                setMeta('keywords', keywords);
+                setMeta('og:title', title, true);
+                setMeta('og:description', description, true);
+                setMeta('twitter:title', title);
+                setMeta('twitter:description', description);
             }
         } catch (e) { console.error("Public Data Fetch Exception:", e); }
     };
@@ -1297,26 +1107,17 @@ export default function App() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Supporters wall — reads public `donations` table (graceful when missing/empty)
-    useEffect(() => {
-        (async () => {
-            try {
-                const { data, error } = await supabase.from('donations').select('*').eq('is_visible', true).order('amount', { ascending: false }).limit(24);
-                if (!error && data) setSupporters(data);
-            } catch { /* table may not exist yet */ }
-        })();
-    }, []);
     // Live social counters — dedicated 5-minute loop + instant cache paint (API-style)
     useEffect(() => {
-        const apply = (stats: { kick?: number; instagram?: number; tiktok?: number; twitter?: number; discord?: number; snapchat?: number; whatsapp?: number }) => {
+        const apply = (stats: { kick?: number; tiktok?: number; twitter?: number; discord?: number; snapchat?: number; youtube?: number; whatsapp?: number }) => {
             setSocialStats(prev => ({
                 ...prev,
                 'KICK': formatFollowerCount(stats.kick || 0) || prev['KICK'],
-                'Instagram': formatFollowerCount(stats.instagram || 0) || prev['Instagram'],
                 'TikTok': formatFollowerCount(stats.tiktok || 0) || prev['TikTok'],
                 'X': formatFollowerCount(stats.twitter || 0) || prev['X'],
                 'Discord': formatFollowerCount(stats.discord || 0) || prev['Discord'],
                 'Snapchat': formatFollowerCount(stats.snapchat || 0) || prev['Snapchat'],
+                'YouTube': formatFollowerCount(stats.youtube || 0) || prev['YouTube'],
                 'WhatsApp': formatFollowerCount(stats.whatsapp || 0) || prev['WhatsApp'],
             }));
             setSocialRaw(prev => {
@@ -1364,7 +1165,7 @@ export default function App() {
     }, []);
 
     const totalFollowers = useMemo(
-        () => ['kick', 'instagram', 'tiktok', 'twitter', 'discord', 'snapchat', 'whatsapp']
+        () => ['kick', 'tiktok', 'twitter', 'snapchat', 'youtube']
             .reduce((sum, platform) => sum + (socialRaw[platform] || 0), 0),
         [socialRaw],
     );
@@ -1380,12 +1181,12 @@ export default function App() {
     useEffect(() => {
         const cards = [
             { ...KICK_SOCIAL, followerCount: socialStats['KICK'] },
-            createSocialLink('snapchat', 'https://www.snapchat.com/@xlxwiii', socialStats['Snapchat'], 'يوميات حصرية وتغطيات خاصة'),
-            createSocialLink('instagram', 'https://www.instagram.com/3.4i/', socialStats['Instagram'], 'صور وكواليس حصرية'),
-            createSocialLink('tiktok', 'https://www.tiktok.com/@xlxwi', socialStats['TikTok'], 'أقوى المقاطع والتحديات'),
-            createSocialLink('twitter', 'https://x.com/xlxwi', socialStats['X'], 'أخبار وتحديثات سريعة'),
-            createSocialLink('whatsapp', 'https://www.whatsapp.com/channel/0029VadcjLc4Y9lnhHoOAw0a', socialStats['WhatsApp'], 'تواصل مباشر وتنبيهات البث'),
-            createSocialLink('discord', 'https://discord.gg/tmfx', socialStats['Discord'], 'بيت كلان ليفل ون'),
+            { ...createSocialLink('snapchat', 'https://www.snapchat.com/@vl45n', undefined, 'يوميات وتغطيات خاصة')!, followerCount: socialStats['Snapchat'] || '12.7K', followerCountIsFake: !socialStats['Snapchat'] },
+            { ...createSocialLink('youtube', 'https://www.youtube.com/@vilon45', undefined, 'المقاطع والبثوث')!, followerCount: socialStats['YouTube'] || '58.2K', followerCountIsFake: !socialStats['YouTube'] },
+            { ...createSocialLink('tiktok', 'https://www.tiktok.com/@vl45n', undefined, 'مقاطع وتحديات')!, followerCount: socialStats['TikTok'] || '24.6K', followerCountIsFake: !socialStats['TikTok'] },
+            { ...createSocialLink('twitter', 'https://x.com/vilon45', undefined, 'أخبار وتحديثات')!, followerCount: socialStats['X'] || '71.8K', followerCountIsFake: !socialStats['X'] },
+            { ...createSocialLink('whatsapp', 'https://www.whatsapp.com/channel/0029VbB97ih5q08cUUdbfX2c', undefined, 'تنبيهات البث')!, followerCount: '1.2K', followerCountIsFake: true },
+            { ...createSocialLink('discord', 'https://discord.com/invite/PUWKcFUt84', undefined, 'Vilon community')!, followerCount: socialStats['Discord'] || '8.3K', followerCountIsFake: !socialStats['Discord'], followerCountLabel: { ar: 'عضو', en: 'members' } },
         ];
         setPlatformTotal(cards.length);
         setSocials(cards.filter(Boolean) as SocialLink[]);
@@ -1407,7 +1208,7 @@ export default function App() {
     // آخر بث حي ناجح — يُخزَّن لثلاث ساعات فقط، فينطفي القسم تلقائياً بعدها لو طالت المدة
     useEffect(() => {
         if (!streamInfo.isLive || !streamInfo.title) return;
-        try { localStorage.setItem(`xlxwi_stream_${CHANNEL_SLUG}`, JSON.stringify({ ...streamInfo, cachedAt: Date.now() })); } catch { /* التخزين ممتلئ */ }
+        try { localStorage.setItem(`vilon_stream_${CHANNEL_SLUG}`, JSON.stringify({ ...streamInfo, cachedAt: Date.now() })); } catch { /* التخزين ممتلئ */ }
     }, [streamInfo]);
     const t = TRANSLATIONS[lang];
 
@@ -1483,7 +1284,7 @@ export default function App() {
             setClips(Array.isArray(clipsArray) ? clipsArray.slice(0, 3) : []);
         } catch (err) {
             // فشل الجلب لا يكسر الصفحة — الأرقام تبقى على آخر قيمة معروضة
-            console.warn('[xlxwi] kick status fetch failed', err);
+            console.warn('[vilon] kick status fetch failed', err);
         }
     }, []);
 
@@ -1500,7 +1301,7 @@ export default function App() {
     }, [fetchKickStatus]);
 
     const handleShare = async () => {
-        const shareUrl = "https://kick.com/xlxwi";
+        const shareUrl = "https://kick.com/vilon";
         if (navigator.share) { try { await navigator.share({ title: t.shareTitle, text: t.shareText, url: shareUrl }); } catch { /* dismissed */ } }
         else { try { await navigator.clipboard.writeText(shareUrl); } catch { /* clipboard blocked */ } alert(t.copied); }
     };
@@ -1548,7 +1349,6 @@ export default function App() {
             // البث مباشرة بعد التواصل لأنه مكانه في الصفحة أثناء البث
             ...(streamInfo.isLive ? [{ id: 'live', ar: 'البث', en: 'Live' }] : []),
             { id: 'support', ar: 'الدعم', en: 'Support' },
-            { id: 'moderators', ar: 'المودات', en: 'Mods' },
             // تقرير الجلسة لا يظهر إلا والقناة مغلقة، وموضعه بعد المودات
             ...(!streamInfo.isLive ? [{ id: 'report', ar: 'الجلسة', en: 'Session' }] : []),
         ];
@@ -1616,18 +1416,18 @@ export default function App() {
                     {/* ===== NAV — urgent edition ===== */}
                     <header className="sticky top-2 md:top-5 z-50">
                         <div className="absolute -top-8 inset-x-8 h-16 rounded-full pointer-events-none" aria-hidden="true"
-                            style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 50%, rgba(227,179,65,0.16) 0%, transparent 70%)' }} />
+                            style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 50%, rgba(229,9,20,0.16) 0%, transparent 70%)' }} />
                         <nav className="relative flex items-center justify-between gap-2 px-3 sm:px-4 md:px-6 py-2.5 rounded-2xl bg-wine-900/92 border border-gold/15 shadow-[0_18px_50px_rgba(0,0,0,0.55)] overflow-hidden" aria-label="Main">
                             <span className="absolute top-0 inset-x-10 h-[2px] rounded-full bg-gradient-to-r from-transparent via-gold/80 to-transparent pointer-events-none" aria-hidden="true" />
                             <a href="#top" className="nav-brand group flex items-center gap-2.5 shrink-0 min-w-0">
-                                <span className="relative w-10 h-10 rounded-[14px] overflow-hidden border border-gold/45 bg-wine-950 shadow-[0_0_20px_rgba(227,179,65,0.35)] shrink-0 block transition-transform duration-500 group-hover:scale-105">
-                                    <img src={branding.profileImage} alt="xlxwi logo" className="w-full h-full object-cover" />
-                                    <span className={`absolute bottom-1 end-1 w-2 h-2 rounded-full ring-2 ring-wine-950 ${streamInfo.isLive ? 'bg-[#E3B341] animate-pulse' : 'bg-white/25'}`} />
+                                <span className="relative w-10 h-10 rounded-[14px] overflow-hidden border border-gold/45 bg-wine-950 shadow-[0_0_20px_rgba(229,9,20,0.35)] shrink-0 block transition-transform duration-500 group-hover:scale-105">
+                                    <img src={branding.profileImage} alt="vilon logo" className="w-full h-full object-cover" />
+                                    <span className={`absolute bottom-1 end-1 w-2 h-2 rounded-full ring-2 ring-wine-950 ${streamInfo.isLive ? 'bg-[#E50914] animate-pulse' : 'bg-white/25'}`} />
                                 </span>
                                 <span className="hidden min-[420px]:block leading-none min-w-0">
                                     <span className="flex items-center gap-1.5">
-                                        <span className="nav-wm font-gaming text-[20px] leading-[1.1] tracking-[0.04em]" dir="ltr">XLXWI</span>
-                                        {streamInfo.isLive && <span className="text-[8px] font-black px-1.5 py-[3px] rounded-md bg-[#C21E3A] text-white tracking-widest animate-pulse" dir="ltr">LIVE</span>}
+                                        <span className="nav-wm font-gaming text-[20px] leading-[1.1] tracking-[0.04em]" dir="ltr">VILON</span>
+                                        {streamInfo.isLive && <span className="text-[8px] font-black px-1.5 py-[3px] rounded-md bg-[#E50914] text-white tracking-widest animate-pulse" dir="ltr">LIVE</span>}
                                     </span>
                                     <span className="block text-[9px] font-bold text-gold/45 mt-1.5 truncate">{t.headerTitle}</span>
                                 </span>
@@ -1638,15 +1438,15 @@ export default function App() {
                                     return (
                                         <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); goToSection(n.id); }}
                                             className={`px-3 py-2 rounded-xl transition-all duration-300 ${on ? 'text-wine-950' : 'text-white/55 hover:text-white hover:bg-white/[0.06]'}`}
-                                            style={on ? { background: 'linear-gradient(150deg, #FFF3D6, #E3B341 58%, #B8860B)', boxShadow: '0 8px 20px -8px rgba(227,179,65,0.85), inset 0 1px 0 rgba(255,255,255,0.5)' } : undefined}>
+                                            style={on ? { background: 'linear-gradient(150deg, #FFE5E5, #E50914 58%, #9F0610)', boxShadow: '0 8px 20px -8px rgba(229,9,20,0.85), inset 0 1px 0 rgba(255,255,255,0.5)' } : undefined}>
                                             {lang === 'en' ? n.en : n.ar}
                                         </a>
                                     );
                                 })}
                             </div>
                             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                                <span className={`hidden sm:inline-flex items-center gap-2 text-[11px] font-black px-3 py-2 rounded-full border ${streamInfo.isLive ? 'border-[#E3B341]/50 bg-[#E3B341]/10 text-[#E3B341]' : 'border-gold/20 bg-white/5 text-white/50'}`}>
-                                    <span className={`w-2 h-2 rounded-full shrink-0 ${streamInfo.isLive ? 'bg-[#E3B341] animate-pulse shadow-[0_0_10px_#E3B341]' : 'bg-white/30'}`} />
+                                <span className={`hidden sm:inline-flex items-center gap-2 text-[11px] font-black px-3 py-2 rounded-full border ${streamInfo.isLive ? 'border-[#E50914]/50 bg-[#E50914]/10 text-[#E50914]' : 'border-gold/20 bg-white/5 text-white/50'}`}>
+                                    <span className={`w-2 h-2 rounded-full shrink-0 ${streamInfo.isLive ? 'bg-[#E50914] animate-pulse shadow-[0_0_10px_#E50914]' : 'bg-white/30'}`} />
                                     {streamInfo.isLive ? t.status : t.statusOffline}
                                     {streamInfo.isLive && streamInfo.viewers > 0 && <span dir="ltr">• {streamInfo.viewers.toLocaleString()}</span>}
                                 </span>
@@ -1663,7 +1463,7 @@ export default function App() {
                                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
                                 <button onClick={() => setLang(p => p === 'en' ? 'ar' : 'en')}
-                                    className="btn-arena h-11 px-4 sm:px-5 rounded-xl bg-gradient-to-b from-gold-light to-gold text-wine-950 text-xs font-black tracking-wider active:scale-95 shadow-[0_0_24px_rgba(227,179,65,0.4)]">
+                                    className="btn-arena h-11 px-4 sm:px-5 rounded-xl bg-gradient-to-b from-gold-light to-gold text-wine-950 text-xs font-black tracking-wider active:scale-95 shadow-[0_0_24px_rgba(229,9,20,0.4)]">
                                     {lang === 'en' ? 'عربي' : 'EN'}
                                 </button>
                             </div>
@@ -1678,7 +1478,7 @@ export default function App() {
                                         return (
                                             <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); setMenuOpen(false); goToSection(n.id); }}
                                                 className={`flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-[13px] font-black transition-colors ${on ? 'bg-gold/[0.13] text-gold-light' : 'text-white/65 hover:bg-white/[0.06] hover:text-white'}`}>
-                                                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${on ? 'bg-gold shadow-[0_0_8px_#E3B341]' : 'bg-white/20'}`} />
+                                                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${on ? 'bg-gold shadow-[0_0_8px_#E50914]' : 'bg-white/20'}`} />
                                                 {lang === 'en' ? n.en : n.ar}
                                             </a>
                                         );
@@ -1689,10 +1489,10 @@ export default function App() {
                         {/* mobile: status strip */}
                         <div className="sm:hidden mt-2 rounded-2xl p-[1px] bg-gradient-to-b from-white/15 via-white/[0.06] to-transparent">
                             <div className="rounded-[15px] bg-black/70 overflow-hidden">
-                                <div className={`h-[2px] ${streamInfo.isLive ? 'bg-gradient-to-l from-[#E3B341] via-[#E3B341]/40 to-transparent' : 'bg-gradient-to-l from-white/25 via-white/10 to-transparent'}`} />
+                                <div className={`h-[2px] ${streamInfo.isLive ? 'bg-gradient-to-l from-[#E50914] via-[#E50914]/40 to-transparent' : 'bg-gradient-to-l from-white/25 via-white/10 to-transparent'}`} />
                                 <div className="px-4 py-2.5 flex items-center justify-center gap-2">
-                                    <span className={`w-2 h-2 rounded-full shrink-0 ${streamInfo.isLive ? 'bg-[#E3B341] animate-pulse shadow-[0_0_10px_#E3B341]' : 'bg-white/30'}`} />
-                                    <p className={`text-[11px] font-black ${streamInfo.isLive ? 'text-[#E3B341]' : 'text-white/60'}`}>
+                                    <span className={`w-2 h-2 rounded-full shrink-0 ${streamInfo.isLive ? 'bg-[#E50914] animate-pulse shadow-[0_0_10px_#E50914]' : 'bg-white/30'}`} />
+                                    <p className={`text-[11px] font-black ${streamInfo.isLive ? 'text-[#E50914]' : 'text-white/60'}`}>
                                         {streamInfo.isLive ? `${t.status}${streamInfo.viewers > 0 ? ` • ${streamInfo.viewers.toLocaleString()} ${t.viewers}` : ''}` : t.statusOffline}
                                     </p>
                                 </div>
@@ -1704,36 +1504,34 @@ export default function App() {
                     <section id="top" className="pt-6 md:pt-10 pb-6 md:pb-8 overflow-clip">
                         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-10 items-center justify-items-center lg:justify-items-stretch">
                             <div className="animate-fade-in-up w-full max-w-xl text-center lg:text-start order-2 lg:order-1">
-                                <h1 className="wm-mark relative font-gaming leading-none tracking-wide select-none text-[clamp(96px,24vw,180px)] lg:text-[180px]" dir="ltr" aria-label="xlxwi">
-                                    <span aria-hidden="true" className="wm-depth wm-depth-2 font-gaming leading-none tracking-wide">XLXWI</span>
-                                    <span aria-hidden="true" className="wm-depth wm-depth-1 font-gaming leading-none tracking-wide">XLXWI</span>
+                                <h1 className="wm-mark relative font-gaming leading-none tracking-wide select-none text-[clamp(96px,24vw,180px)] lg:text-[180px]" dir="ltr" aria-label="Vilon">
+                                    <span aria-hidden="true" className="wm-depth wm-depth-2 font-gaming leading-none tracking-wide">VILON</span>
+                                    <span aria-hidden="true" className="wm-depth wm-depth-1 font-gaming leading-none tracking-wide">VILON</span>
                                     <span aria-hidden="true" className="relative z-10">
-                                        <span className="wm-letter wm-stroke">X</span><span className="wm-letter wm-stroke">L</span><span className="wm-letter wm-stroke">X</span><span className="wm-letter wm-stroke">W</span><span className="wm-letter wm-stroke">I</span>
+                                        <span className="wm-letter wm-stroke">V</span><span className="wm-letter wm-stroke">I</span><span className="wm-letter wm-stroke">L</span><span className="wm-letter wm-stroke">O</span><span className="wm-letter wm-stroke">N</span>
                                     </span>
-                                    <span aria-hidden="true" className="wm-sheen font-gaming leading-none tracking-wide z-20">XLXWI</span>
+                                    <span aria-hidden="true" className="wm-sheen font-gaming leading-none tracking-wide z-20">VILON</span>
                                 </h1>
-                                <p className="font-gaming text-xl sm:text-2xl md:text-4xl text-stroke mt-1 tracking-wide" dir="ltr" aria-hidden="true">STAY ONE</p>
-                                {/* Clan Level One — درع الكلان: هو الزر الوحيد القابل للضغط هنا */}
+                                <p className="font-gaming text-xl sm:text-2xl md:text-4xl text-stroke mt-1 tracking-wide" dir="ltr" aria-hidden="true">OFFICIAL STREAM HUB</p>
                                 <div className="mt-3 inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                    <a href="https://x.com/level_one" target="_blank" rel="noopener noreferrer"
+                                    <a href="https://x.com/vilon45" target="_blank" rel="noopener noreferrer"
                                         className="clan-crest card-sheen" dir="ltr"
-                                        title={lang === 'ar' ? 'كلان لفل ون على إكس' : 'Clan Level One on X'}
-                                        aria-label={lang === 'ar' ? 'كلان لفل ون على إكس' : 'Clan Level One on X'}>
+                                        title={lang === 'ar' ? 'Vilon على إكس' : 'Vilon on X'}
+                                        aria-label={lang === 'ar' ? 'Vilon على إكس' : 'Vilon on X'}>
                                         <span className="clan-crest-shield" aria-hidden="true">
-                                            <img src="level-one-mark.webp" alt="" width={271} height={330} />
-                                            <b>01</b>
+                                            <img src={BRAND_LOGO} alt="" width={271} height={330} />
+                                            <b>V</b>
                                         </span>
                                         <span className="clan-crest-txt">
-                                            <i>CLAN</i>
-                                            <em>LEVEL ONE</em>
+                                            <i>VILON</i>
+                                            <em>OFFICIAL</em>
                                         </span>
                                         <span className="clan-crest-go" aria-hidden="true">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
                                         </span>
                                     </a>
-                                    {/* الوسم زينة هوية — بلا رابط ولا تفاعل */}
-                                    <span className="clan-tag" dir="ltr">{CLAN.tag}</span>
-                                    <span className="clan-ar">{CLAN.ar}</span>
+                                    <span className="clan-tag" dir="ltr">#VILON</span>
+                                    <span className="clan-ar">{lang === 'ar' ? 'صانع محتوى' : 'CREATOR'}</span>
                                 </div>
                                 <p className="text-white/65 text-[15px] md:text-lg leading-relaxed max-w-xl mt-4 md:mt-5 font-medium mx-auto lg:mx-0">{t.bio}</p>
                                 <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-2.5 mt-4 md:mt-5">
@@ -1742,13 +1540,13 @@ export default function App() {
                                     ))}
                                 </div>
                                 <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 mt-6 md:mt-7">
-                                    <a href="https://kick.com/xlxwi" target="_blank" rel="noopener noreferrer"
-                                        className="btn-arena inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:py-3.5 rounded-2xl bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-[15px] md:text-base shadow-[0_0_35px_rgba(227,179,65,0.45)] active:scale-[0.98]">
+                                    <a href="https://kick.com/vilon" target="_blank" rel="noopener noreferrer"
+                                        className="btn-arena inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:py-3.5 rounded-2xl bg-gradient-to-b from-gold-light to-gold text-wine-950 font-black text-[15px] md:text-base shadow-[0_0_35px_rgba(229,9,20,0.45)] active:scale-[0.98]">
                                         <svg className="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                                         {t.watchLive}
                                     </a>
-                                    <a href="https://www.whatsapp.com/channel/0029VadcjLc4Y9lnhHoOAw0a" target="_blank" rel="noopener noreferrer"
-                                        className="btn-arena inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:py-3.5 rounded-2xl bg-white/[0.06] border border-gold/25 text-white font-black text-[15px] md:text-base hover:bg-gold/[0.12] hover:border-gold/60 hover:shadow-[0_0_28px_rgba(227,179,65,0.35)] active:scale-[0.98] transition-all duration-300">
+                                    <a href="https://www.whatsapp.com/channel/0029VbB97ih5q08cUUdbfX2c" target="_blank" rel="noopener noreferrer"
+                                        className="btn-arena inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:py-3.5 rounded-2xl bg-white/[0.06] border border-gold/25 text-white font-black text-[15px] md:text-base hover:bg-gold/[0.12] hover:border-gold/60 hover:shadow-[0_0_28px_rgba(229,9,20,0.35)] active:scale-[0.98] transition-all duration-300">
                                         <WhatsAppIcon className="w-5 h-5 shrink-0 text-gold-light" />
                                         {t.joinWhatsapp}
                                     </a>
@@ -1775,22 +1573,22 @@ export default function App() {
                                     <div className="profile-3d-ring-inner" />
                                     <div className="tech-corner tech-corner-tl" /><div className="tech-corner tech-corner-tr" />
                                     <div className="tech-corner tech-corner-bl" /><div className="tech-corner tech-corner-br" />
-                                    <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full overflow-hidden border-2 border-gold/30 shadow-[0_0_70px_rgba(227,179,65,0.28)] bg-wine-950 transition-transform duration-500 hover:scale-[1.03]">
+                                    <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full overflow-hidden border-2 border-gold/30 shadow-[0_0_70px_rgba(229,9,20,0.28)] bg-wine-950 transition-transform duration-500 hover:scale-[1.03]">
                                         <div className="profile-scanner" />
-                                        <img src={branding.profileImage} alt="xlxwi — علي الهاشمي" className={`w-full h-full object-cover transition-transform duration-700 ${isHoveringProfile ? 'scale-110 rotate-1' : ''}`} loading="eager" />
+                                        <img src={branding.profileImage} alt="Vilon" className={`w-full h-full object-cover transition-transform duration-700 ${isHoveringProfile ? 'scale-110 rotate-1' : ''}`} loading="eager" />
                                         <div className="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.75)] pointer-events-none" />
                                     </div>
                                     <div className="absolute -bottom-2 -end-1 z-20">
                                         <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
-                                            <div className="absolute inset-0 bg-[#E3B341] rounded-2xl blur-lg opacity-40 animate-pulse" />
-                                            <div className="relative w-full h-full bg-wine-950 rounded-2xl border border-[#E3B341]/60 flex items-center justify-center rotate-6">
+                                            <div className="absolute inset-0 bg-[#E50914] rounded-2xl blur-lg opacity-40 animate-pulse" />
+                                            <div className="relative w-full h-full bg-wine-950 rounded-2xl border border-[#E50914]/60 flex items-center justify-center rotate-6">
                                                 <KickIcon className="w-6 h-6 sm:w-7 sm:h-7 text-gold -rotate-6" />
                                             </div>
                                         </div>
                                     </div>
-                                    <div className={`absolute -top-2 -start-2 sm:-start-4 glass border rounded-2xl px-3 py-2 shadow-xl animate-float-soft max-w-[150px] ${streamInfo.isLive ? 'border-[#E3B341]/40' : 'border-gold/15'}`}>
+                                    <div className={`absolute -top-2 -start-2 sm:-start-4 glass border rounded-2xl px-3 py-2 shadow-xl animate-float-soft max-w-[150px] ${streamInfo.isLive ? 'border-[#E50914]/40' : 'border-gold/15'}`}>
                                         <p className="text-[8px] sm:text-[9px] font-black tracking-widest text-white/40 uppercase">{streamInfo.isLive ? (lang === 'en' ? 'WATCHING' : 'مشاهد') : (lang === 'en' ? 'STATUS' : 'الحالة')}</p>
-                                        <p className={`text-xs sm:text-sm font-black truncate ${streamInfo.isLive ? 'text-[#E3B341]' : 'text-white/70'}`} dir="ltr">
+                                        <p className={`text-xs sm:text-sm font-black truncate ${streamInfo.isLive ? 'text-[#E50914]' : 'text-white/70'}`} dir="ltr">
                                             {streamInfo.isLive ? streamInfo.viewers.toLocaleString() : t.statusOffline}
                                         </p>
                                     </div>
@@ -1834,7 +1632,7 @@ export default function App() {
                         <section id="live" className="relative pt-12 md:pt-16 scroll-mt-28 animate-slide-down">
                             {/* ambient stage glow (تدرّج شعاعي بدون فلتر) */}
                             <div className="pointer-events-none absolute -top-10 right-[8%] w-[420px] h-[220px] rounded-full"
-                                style={{ background: 'radial-gradient(ellipse, rgba(227,179,65,0.13) 0%, transparent 68%)' }} />
+                                style={{ background: 'radial-gradient(ellipse, rgba(229,9,20,0.13) 0%, transparent 68%)' }} />
                             <div className="pointer-events-none absolute bottom-0 left-[5%] w-[320px] h-[190px] rounded-full"
                                 style={{ background: 'radial-gradient(ellipse, rgba(110,27,43,0.30) 0%, transparent 68%)' }} />
                             <Reveal><SectionHeading no="02" title={t.theaterTitle} sub={`${streamInfo.viewers.toLocaleString()} ${t.viewers}`} en="LIVE THEATER" /></Reveal>
@@ -1848,26 +1646,15 @@ export default function App() {
                     {/* ===== SUPPORT ===== */}
                     <section id="support" className="pt-12 md:pt-16 scroll-mt-28">
                         <Reveal><SectionHeading no={showTheater ? '03' : '02'} title={t.supportTitle} sub={t.supportSub} en="SUPPORT" /></Reveal>
-                        <Reveal delay={80}><SupportArena lang={lang} supporters={supporters} /></Reveal>
+                        <Reveal delay={80}><SupportArena lang={lang} /></Reveal>
                     </section>
 
-                    {/* ===== MODERATORS ===== */}
-                    <section id="moderators" className="pt-12 md:pt-16 scroll-mt-28">
-                        <Reveal><SectionHeading no={showTheater ? '04' : '03'} title={t.modsTitle} en="MODERATORS" /></Reveal>
-                        <Reveal delay={80}>
-                            <Suspense fallback={<div className="w-full h-64 rounded-[26px] border border-gold/15 bg-white/[0.02] animate-pulse" />}>
-                                <DeferredMount minHeight={280}>
-                                    <ModeratorsSection lang={lang} />
-                                </DeferredMount>
-                            </Suspense>
-                        </Reveal>
-                    </section>
 
-                    {/* ===== 04 خلاصة المهمة — تُعرض بعد المشرفين، وتختفي كلياً أثناء البث ===== */}
+                    {/* ===== خلاصة المهمة — تختفي كلياً أثناء البث ===== */}
                     {showDebrief && (
                         <section id="report" className="relative pt-12 md:pt-16 scroll-mt-28">
                             <div className="pointer-events-none absolute -top-8 left-[6%] w-[380px] h-[200px] rounded-full"
-                                style={{ background: 'radial-gradient(ellipse, rgba(227,179,65,0.10) 0%, transparent 68%)' }} />
+                                style={{ background: 'radial-gradient(ellipse, rgba(229,9,20,0.10) 0%, transparent 68%)' }} />
                             <Reveal><SectionHeading no="04" title={t.debriefTitle} sub={t.debriefSub} en="MISSION DEBRIEF" /></Reveal>
                             <LastSessionReport lang={lang} data={lastSession} clips={clips} past={pastSessions} onPlay={setMedia} />
                         </section>
@@ -1878,11 +1665,11 @@ export default function App() {
                         <section className="pt-12 md:pt-16">
                             <Reveal>
                                 <div className="relative overflow-hidden rounded-[28px] border border-gold/15 bg-wine-950/92 p-6 md:p-9 shadow-2xl">
-                                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-transparent via-[#C21E3A] to-transparent" />
+                                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-transparent via-[#E50914] to-transparent" />
                                     <div className="flex items-center justify-center gap-3 mb-7">
-                                        <span className="w-2 h-2 rounded-full bg-[#C21E3A] shadow-[0_0_10px_#C21E3A] animate-pulse" />
+                                        <span className="w-2 h-2 rounded-full bg-[#E50914] shadow-[0_0_10px_#E50914] animate-pulse" />
                                         <h3 className="text-lg md:text-2xl font-black text-white text-center">{activePoll.question}</h3>
-                                        <span className="w-2 h-2 rounded-full bg-[#C21E3A] shadow-[0_0_10px_#C21E3A] animate-pulse" />
+                                        <span className="w-2 h-2 rounded-full bg-[#E50914] shadow-[0_0_10px_#E50914] animate-pulse" />
                                     </div>
                                     <div className="flex flex-col gap-3 max-w-2xl mx-auto">
                                         {activePoll.options.map((opt: any) => {
@@ -1891,8 +1678,8 @@ export default function App() {
                                             const voted = !!localStorage.getItem(`voted_${activePoll.id}`);
                                             return (
                                                 <button key={opt.id} onClick={() => handleVote(opt.id)} disabled={voted}
-                                                    className={`relative overflow-hidden rounded-2xl border p-4 md:p-5 transition-all duration-300 text-start ${voted ? 'border-white/[0.07] bg-white/[0.03] cursor-default' : 'border-gold/15 bg-black/40 hover:border-[#C21E3A]/50 hover:-translate-y-0.5'}`}>
-                                                    {voted && <span className="absolute top-0 bottom-0 end-0 bg-gradient-to-l from-[#C21E3A]/25 to-transparent transition-all duration-1000" style={{ width: `${pct}%` }} />}
+                                                    className={`relative overflow-hidden rounded-2xl border p-4 md:p-5 transition-all duration-300 text-start ${voted ? 'border-white/[0.07] bg-white/[0.03] cursor-default' : 'border-gold/15 bg-black/40 hover:border-[#E50914]/50 hover:-translate-y-0.5'}`}>
+                                                    {voted && <span className="absolute top-0 bottom-0 end-0 bg-gradient-to-l from-[#E50914]/25 to-transparent transition-all duration-1000" style={{ width: `${pct}%` }} />}
                                                     <span className="relative z-10 flex justify-between items-center gap-3">
                                                         <span className="font-black text-white">{opt.text}</span>
                                                         {voted && <span className="text-sm font-black text-white/60" dir="ltr">{pct}% ({opt.votes})</span>}
@@ -1928,13 +1715,13 @@ export default function App() {
 
                     {/* ===== FOOTER ===== */}
                     <footer className="mt-16 md:mt-24 rounded-[28px] border border-gold/15 bg-black/85 overflow-hidden relative">
-                        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#C21E3A]/70 to-transparent" />
+                        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#E50914]/70 to-transparent" />
                         <div className="p-8 md:p-12 text-center relative">
-                            <p className="font-gaming text-[18vw] md:text-[120px] leading-none text-stroke opacity-40 select-none" dir="ltr" aria-hidden="true">XLXWI</p>
+                            <p className="font-gaming text-[18vw] md:text-[120px] leading-none text-stroke opacity-40 select-none" dir="ltr" aria-hidden="true">VILON</p>
                             <div className="flex flex-wrap justify-center gap-2.5 -mt-4 md:-mt-8 relative">
                                 {socials.slice(0, 6).map(s => (
                                     <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}
-                                        className="btn-arena w-11 h-11 rounded-xl bg-white/[0.05] border border-gold/15 flex items-center justify-center text-white/60 hover:text-white hover:border-[#C21E3A]/50">
+                                        className="btn-arena w-11 h-11 rounded-xl bg-white/[0.05] border border-gold/15 flex items-center justify-center text-white/60 hover:text-white hover:border-[#E50914]/50">
                                         <span className="scale-[0.8] block">{s.icon}</span>
                                     </a>
                                 ))}
@@ -1944,14 +1731,17 @@ export default function App() {
                                     <MailIcon className="w-4 h-4" /> {t.contact}: {EMAIL_ADDRESS}
                                 </a>
                             )}
-                            <p className="text-[11px] font-black tracking-[0.3em] text-white/50 mt-6 uppercase">{t.poweredBy}</p>
-                            <a href={OWN_SITE_URL} target="_blank" rel="noopener noreferrer"
-                                className="group mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-[3px] text-[9.5px] font-bold text-white/45 transition-all duration-300 hover:text-white/85 hover:border-gold/30">
-                                <img src={OWN_SITE_ICON} alt="" aria-hidden="true" loading="lazy" className="w-3.5 h-3.5 rounded-[4px] object-cover ring-1 ring-white/10" />
-                                <span>{t.ownSite}</span>
-                                <span className="text-white/25 group-hover:text-gold/70 transition-colors">· {t.ownSiteBtn}</span>
+                            <p className="text-[11px] font-black tracking-[0.18em] text-white/50 mt-6 uppercase">{t.poweredBy}</p>
+                            <a href={OWN_SITE_URL} target="_blank" rel="noopener noreferrer" dir="rtl"
+                                className="group mx-auto mt-3 flex min-h-[26px] w-fit max-w-full items-center gap-1 rounded-full border border-[#57101a]/60 bg-[#100609]/70 p-[2px] ps-2 pe-[2px] text-white/40 opacity-75 transition-colors hover:border-[#E50914]/55 hover:text-white/70 hover:opacity-90">
+                                <span className="flex h-[19px] w-[19px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#57101a]/70 bg-[#16070a] group-hover:border-[#E50914]/60">
+                                    <img src={OWN_SITE_ICON} alt="HSG" loading="lazy" decoding="async" className="h-full w-full object-cover opacity-80" />
+                                </span>
+                                <span className="min-w-0 text-center text-[8px] font-bold leading-tight text-white/45 transition-colors group-hover:text-white/75 sm:text-[9px]">
+                                    {t.ownSite} <span className="ms-1 text-[7px] font-medium opacity-45 sm:text-[8px]">{t.ownSiteBtn}</span>
+                                </span>
                             </a>
-                            <p className="text-[11px] text-white/35 mt-1">{t.footer}</p>
+                            <p className="text-[11px] text-white/35 mt-3">{t.footer}</p>
                         </div>
                     </footer>
                 </div>

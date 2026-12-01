@@ -1,14 +1,14 @@
 {
-  "name": "xlxwi-hub",
-  "description": "Official Stream Hub for xlxwi - Real-time statistics and Live streaming updates.",
-  "author": "xlxwi",
+  "name": "vilon-hub",
+  "description": "Official Vilon stream hub with live Kick updates and social links.",
+  "author": "Vilon",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:pages": "vite build --base=/xlxwi/",
+    "build:pages": "vite build --base=/vilon/",
     "preview": "vite preview",
     "predeploy": "npm run build:pages",
     "deploy": "gh-pages -d dist"

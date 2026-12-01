@@ -2,47 +2,36 @@
 //   1) /api/social (سيرفر: Vercel Edge في الإنتاج، middleware في التطوير)
 //   2) قراءة مباشرة من المتصفح للمصادر المفتوحة (fxtwitter / كيك عبر /api/kick)
 //   3) آخر رقم معروف محفوظ في المتصفح — حتى ما يختفي الرقم أبداً
-// واتساب: لا يوجد API عام — رقم ثابت من صاحب الحساب (40,000).
-// إنستغرام وسناب شات: ما تنشر عدّادها للعامة، تظهر بآخر رقم معروف لحين توفر قراءة.
+// يوتيوب وسناب شات: نحاول قراءة العداد العام عبر API الخادم؛ عند تعذر ذلك تعرض البطاقة رقماً تمثيلياً مطموساً.
+// واتساب لا يوفّر API عاماً لعداد القناة، ويظهر رقم البطاقة التمثيلي مطموساً.
 
-export type CountPlatform = 'kick' | 'instagram' | 'tiktok' | 'twitter' | 'discord' | 'snapchat';
+export type CountPlatform = 'kick' | 'tiktok' | 'twitter' | 'discord' | 'snapchat' | 'youtube';
 
 export interface SocialMediaStats {
   kick?: number;
-  instagram?: number;
   tiktok?: number;
   twitter?: number;
   discord?: number;
   snapchat?: number;
+  youtube?: number;
   whatsapp?: number;
 }
 
 export const HANDLES: Record<CountPlatform, string> = {
-  kick: 'xlxwi',
-  instagram: '3.4i',
-  tiktok: 'xlxwi',
-  twitter: 'xlxwi',
-  discord: 'tmfx',
-  snapchat: 'xlxwiii',
+  kick: 'vilon',
+  tiktok: 'vl45n',
+  twitter: 'vilon45',
+  discord: 'PUWKcFUt84',
+  snapchat: 'vl45n',
+  youtube: 'vilon45',
 };
 
-/**
- * بذرة آخر قراءة موثّقة (31 أكتوبر 2026 من مصادر كل منصة الرسمية).
- * لماذا لا تكون أصفاراً: لو فشل `/api/social` على فيركل — وإنستغرام يحجب
- * عناوين السحابة كثيراً — يبقى البطاقة بلا رقم إطلاقاً عند زائر جديد ما
- * عنده كاش. القراءة الحيّة تتجاوز هذه القيم دائماً وتحدّث الكاش.
- */
+/** لا نعرض أرقاماً قديمة أو مختلقة كأنها حقيقية عند غياب المصدر الحي. */
 export const FALLBACK: SocialMediaStats = {
-  kick: 261372,
-  instagram: 8167,
-  tiktok: 26800,
-  twitter: 72037,
-  discord: 18150,
-  snapchat: 30000, // رقم المالك — سناب ما ينشر عدّاده، يظهر مغّب
-  whatsapp: 40000, // رقم المالك — لا يوجد API عام
+  // Audience numbers are fetched live; never reuse the previous creator's counts.
 };
 
-const CACHE_KEY = 'xlxwi_social_cache_v2';
+const CACHE_KEY = 'vilon_social_cache_v2';
 export const SOCIAL_TTL_MS = 5 * 60 * 1000;
 
 async function fetchJson(url: string, timeoutMs = 9000): Promise<any> {
@@ -101,7 +90,7 @@ function cachedStats(): SocialMediaStats {
 
 export async function getAllSocialMediaStats(): Promise<SocialMediaStats> {
   const previous = cachedStats();
-  const platforms: CountPlatform[] = ['kick', 'instagram', 'tiktok', 'twitter', 'discord', 'snapchat'];
+  const platforms: CountPlatform[] = ['kick', 'tiktok', 'twitter', 'discord', 'snapchat', 'youtube'];
   const results = await Promise.all(platforms.map(readPlatform));
   const stats: SocialMediaStats = { whatsapp: FALLBACK.whatsapp };
   platforms.forEach((p, i) => {

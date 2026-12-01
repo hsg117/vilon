@@ -14,9 +14,9 @@ export interface BotrixEntry {
 
 const API_URL =
   '/api/kick?endpoint=' +
-  encodeURIComponent('https://botrix.live/api/public/leaderboard?platform=kick&user=xlxwi');
+  encodeURIComponent('https://botrix.live/api/public/leaderboard?platform=kick&user=vilon');
 
-const CACHE_KEY = 'xlxwi_botrix_cache_v1';
+const CACHE_KEY = 'vilon_botrix_cache_v1';
 const TTL_MS = 5 * 60 * 1000;
 
 let memCache: { at: number; data: BotrixEntry[] } | null = null;

@@ -144,7 +144,7 @@ class ChatService {
 
   private KNOWN_CHATROOM_IDS: Record<string, number> = {
     // معرّف معروف مسبقاً = اتصال فوري بدون انتظار البحث من الـ API
-    'xlxwi': 5976096,
+    'vilon': 5976096,
     'xeid': 47582,
   };
 
@@ -330,7 +330,7 @@ class ChatService {
           user: {
             id: String(sender?.id || '0'),
             username,
-            color: isBot ? '#3FA9FF' : (sender?.identity?.color || data?.identity?.color || '#E3B341'),
+            color: isBot ? '#3FA9FF' : (sender?.identity?.color || data?.identity?.color || '#E50914'),
             avatar: pickAvatar(sender),
           },
           content: data?.content || '',
@@ -397,7 +397,7 @@ class ChatService {
     this.isConnected = false;
   }
 
-  async connect(channelSlug: string = 'xlxwi') {
+  async connect(channelSlug: string = 'vilon') {
     const slug = channelSlug.toLowerCase().trim();
     this.connectionId++;
     const myConnectionId = this.connectionId;

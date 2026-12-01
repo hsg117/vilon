@@ -154,7 +154,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
                   <span className="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl font-gaming">!</span>
                   <p className="text-[13px] font-bold text-white/70">{L('البث هذا ما اشتغل داخل الموقع', "This stream wouldn't play in-site")}</p>
                   <a href={kickUrl} target="_blank" rel="noopener noreferrer"
-                    className="btn-arena inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-gold-light to-gold text-wine-950 text-[13px] font-black shadow-[0_0_28px_rgba(227,179,65,0.35)]">
+                    className="btn-arena inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-gold-light to-gold text-wine-950 text-[13px] font-black shadow-[0_0_28px_rgba(229,9,20,0.35)]">
                     {L('مشاهدة على كيك', 'WATCH ON KICK')}
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                   </a>
@@ -165,7 +165,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
 
           {/* footer strip */}
           <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-gold/10 bg-gradient-to-b from-transparent to-wine-950">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-white/30 uppercase" dir="ltr">XLXWI · CLAN LEVEL ONE</p>
+            <p className="text-[10px] font-bold tracking-[0.2em] text-white/30 uppercase" dir="ltr">VILON OFFICIAL</p>
             <a href={kickUrl} target="_blank" rel="noopener noreferrer" className="sm:hidden text-[11px] font-black text-gold/70 hover:text-gold">
               {L('افتح في كيك', 'Open on Kick')}
             </a>
