@@ -24,6 +24,7 @@ export interface StreamDetail {
     followersOnly: boolean;
     subsOnly: boolean;
     emotesOn: boolean;
+    playbackUrl?: string;
 }
 
 interface LiveTheaterProps {
@@ -270,7 +271,7 @@ export const LiveTheater: React.FC<LiveTheaterProps> = ({ lang, stream, channelS
                     <div className="flex-1 min-w-0 p-3 md:p-4 flex flex-col">
                         <div className="relative rounded-[22px] p-[1.5px] bg-gradient-to-b from-gold/35 via-white/10 to-transparent shrink-0">
                             <div className="aspect-video rounded-[21px] overflow-hidden bg-black">
-                                <StreamPlayer channelSlug={channelSlug} />
+                                <StreamPlayer channelSlug={channelSlug} playbackUrl={stream.playbackUrl} />
                             </div>
                             {/* شرائح عائمة فوق الشاشة */}
                             <div className="absolute top-3 start-3 flex items-center gap-2 pointer-events-none">

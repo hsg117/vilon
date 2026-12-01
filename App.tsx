@@ -15,7 +15,7 @@ const LiveTheater = lazy(() => import('./components/LiveTheater').then(m => ({ d
 
 // --- Constants ---
 const BRAND_LOGO = "vilon-logo.webp";
-import { kickFetch } from './utils/kickApi';
+import { kickFetch, fetchKickVideos } from './utils/kickApi';
 import { getAllSocialMediaStats, formatFollowerCount, readSocialCache, SOCIAL_TTL_MS, FALLBACK } from './utils/socialMediaApi';
 import { fetchBotrixLeaderboard } from './utils/botrixApi';
 
@@ -448,6 +448,7 @@ const LastSessionReport: React.FC<{ lang: Language; data: any; clips: any[]; pas
             kind: 'vod',
             id: String(id),
             slug: v?.slug,
+            webId: v?.webId,
             title: v?.session_title || v?.title,
             src: v?.source,
             poster: v?.thumbnail?.url || v?.thumbnail?.src || (typeof v?.thumbnail === 'string' ? v.thumbnail : thumbnail),
@@ -1214,15 +1215,13 @@ export default function App() {
 
     const fetchKickStatus = useCallback(async () => {
         try {
-            // الثلاث طلبات مع بعض بدل ما تكون متتابعة
-            const [channelData, videosRawData, clipsRawData] = await Promise.all([
+            const [channelData, clipsRawData] = await Promise.all([
                 kickFetch(`https://kick.com/api/v2/channels/${CHANNEL_SLUG}`, true),
-                kickFetch(`https://kick.com/api/v2/channels/${CHANNEL_SLUG}/videos`, true),
                 kickFetch(`https://kick.com/api/v2/channels/${CHANNEL_SLUG}/clips?limit=5`, true),
             ]);
 
             const data = channelData;
-            const videosArray = videosRawData?.videos || (Array.isArray(videosRawData) ? videosRawData : []);
+            const videosArray = await fetchKickVideos(CHANNEL_SLUG, data?.id);
             if (data) {
                 const livestreamData = data.livestream || data.live_stream;
                 const isLive = livestreamData && (livestreamData.is_live === true || livestreamData.is_live === 1);
@@ -1249,6 +1248,7 @@ export default function App() {
                         followersOnly: !!room.followers_mode,
                         subsOnly: !!room.subscribers_mode,
                         emotesOn: !!room.emotes_mode,
+                        playbackUrl: data.playback_url || '',
                     });
                 } else {
                     // غير مباشر: قسم البث ينطفي، وقسم «آخر جلسة» يتكفّل بالبيانات من مصدره الخاص

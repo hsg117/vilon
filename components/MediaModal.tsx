@@ -14,6 +14,7 @@ export interface MediaTarget {
   src?: string;      // رابط الـ m3u8 المباشر من Kick API
   poster?: string;
   slug?: string;     // slug التسجيل لصفحة كيك
+  webId?: string;    // معرّف البث الحقيقي من web.kick.com لرابط المشاهدة الصحيح
 }
 
 interface MediaModalProps {
@@ -29,13 +30,13 @@ const nativeHls = (video: HTMLVideoElement) =>
 export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channelSlug, lang }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [stage, setStage] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [stage, setStage] = useState<'loading' | 'ready' | 'external' | 'failed'>('loading');
 
   const canStream = !!(target && target.src);
 
   useEffect(() => {
     if (!target) return;
-    setStage(target.src ? 'loading' : 'failed');
+    setStage(target.src ? 'loading' : 'external');
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
@@ -79,7 +80,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
 
   if (!target) return null;
 
-  const kickUrl = `https://kick.com/${channelSlug}${target.kind === 'clip' ? `?clip=${target.id}` : `/videos/${target.slug || target.id}`}`;
+  const kickUrl = `https://kick.com/${channelSlug}${target.kind === 'clip' ? `?clip=${target.id}` : target.webId ? `/videos/${target.webId}` : '/videos'}`;
   const L = (ar: string, en: string) => (lang === 'ar' ? ar : en);
 
   return (
@@ -147,12 +148,21 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
               </div>
             )}
 
-            {stage === 'failed' && (
+            {(stage === 'external' || stage === 'failed') && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-                {target.poster && <img src={target.poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />}
+                {target.poster && <img src={target.poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" />}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60" aria-hidden="true" />
                 <div className="relative flex flex-col items-center gap-3">
-                  <span className="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl font-gaming">!</span>
-                  <p className="text-[13px] font-bold text-white/70">{L('البث هذا ما اشتغل داخل الموقع', "This stream wouldn't play in-site")}</p>
+                  <span className="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl font-gaming shadow-[0_0_24px_rgba(229,9,20,0.3)]">
+                    {stage === 'external' ? (
+                      <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    ) : '!'}
+                  </span>
+                  <p className="text-[13px] font-bold text-white/80">
+                    {stage === 'external'
+                      ? L('التسجيلات تُفتح مباشرة على منصة كيك', 'Past streams open directly on Kick')
+                      : L('البث هذا ما اشتغل داخل الموقع', "This stream wouldn't play in-site")}
+                  </p>
                   <a href={kickUrl} target="_blank" rel="noopener noreferrer"
                     className="btn-arena inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-gold-light to-gold text-wine-950 text-[13px] font-black shadow-[0_0_28px_rgba(229,9,20,0.35)]">
                     {L('مشاهدة على كيك', 'WATCH ON KICK')}

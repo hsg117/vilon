@@ -3,7 +3,7 @@ import { Language, LeaderboardData, Clip, Video, ChannelInfo, LeaderboardEntry }
 import { KickIcon } from './Icons';
 import { ChatLegends } from './ChatLegends';
 import { SubscribeGuide } from './SubscribeGuide';
-import { kickFetch } from '../utils/kickApi';
+import { kickFetch, fetchKickVideos } from '../utils/kickApi';
 import type { MediaTarget } from './MediaModal';
 
 interface StatsSectionProps {
@@ -310,7 +310,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ lang, onPlay }) => {
       channel: `https://kick.com/api/v2/channels/${channelSlug}`
     };
 
-    // جلب معلومات القناة (المتابعين)
+    // جلب معلومات القناة (المتابعين) ثم البثوث السابقة مع معرّفها الحقيقي
     kickFetch(endpoints.channel).then(rawData => {
         const data = rawData?.data || rawData; // فك التغليف إن وجد
         if (data) {
@@ -319,7 +319,13 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ lang, onPlay }) => {
                 subscriber_badges: data.subscriber_badges || []
             });
         }
-    }).catch(() => setChannelInfo({ followers_count: 0, subscriber_badges: [] }));
+        return fetchKickVideos(channelSlug, data?.id);
+    }).then(videosArray => {
+        setVideos(videosArray.slice(0, 3));
+    }).catch(() => {
+        setChannelInfo(prev => prev ?? { followers_count: 0, subscriber_badges: [] });
+        setVideos([]);
+    });
 
     // جلب الداعمين
     kickFetch(endpoints.leaderboard).then(rawData => {
@@ -346,13 +352,6 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ lang, onPlay }) => {
 
         setClips(sortedClips.slice(0, 4));
     }).catch(() => setClips([]));
-
-    // جلب الفيديوهات
-    kickFetch(endpoints.videos).then(rawData => {
-        const data = rawData?.data || rawData; // فك التغليف
-        const videosArray = data?.videos || (Array.isArray(data) ? data : []);
-        setVideos(videosArray.slice(0, 3));
-    }).catch(() => setVideos([]));
 
   }, []);
 
@@ -622,7 +621,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ lang, onPlay }) => {
                       <div key={video.id} className="opacity-0 animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
                         <button
                           type="button"
-                          onClick={() => onPlay?.({ kind: 'vod', id: String(videoUUID), slug: video.slug, title: video.session_title || video.title, src: video.source, poster })}
+                          onClick={() => onPlay?.({ kind: 'vod', id: String(videoUUID), slug: video.slug, webId: (video as any).webId, title: video.session_title || video.title, src: video.source, poster })}
                           className="group flex w-full gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl text-start bg-wine-950/90 border border-white/[0.06] hover:border-[#E50914]/40 hover:bg-wine-900 hover:-translate-y-1 hover:shadow-[0_18px_40px_-14px_rgba(229,9,20,0.4)] active:scale-[0.99] transition-all duration-300 cursor-pointer"
                         >
                           <div className="relative w-32 sm:w-40 aspect-video rounded-xl overflow-hidden shrink-0 bg-black shadow-inner [transform:perspective(600px)_rotateY(-7deg)] group-hover:[transform:perspective(600px)_rotateY(0deg)] transition-transform duration-500 border border-gold/15 group-hover:border-[#E50914]/40">
