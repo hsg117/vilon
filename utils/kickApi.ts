@@ -4,7 +4,8 @@ export async function kickFetch(endpoint: string, cacheBust = true): Promise<any
 
     try {
         const response = await fetch(proxyUrl, {
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Accept': 'application/json' },
+            cache: cacheBust ? 'no-store' : 'default',
         });
 
         if (!response.ok) {
@@ -32,14 +33,38 @@ const parseUtcMs = (raw?: string): number => {
  * لأن واجهة v2 أصبحت ترجع source فارغاً و slug/uuid لا يفتحان صفحة الفيديو على Kick.
  */
 export async function fetchKickVideos(channelSlug: string, channelId?: number): Promise<any[]> {
+    let resolvedChannelId = channelId;
+    if (!resolvedChannelId) {
+        const ch = await kickFetch(`https://kick.com/api/v2/channels/${channelSlug}`, true);
+        resolvedChannelId = ch?.id || ch?.data?.id;
+    }
+
     const [v2Raw, webRaw] = await Promise.all([
         kickFetch(`https://kick.com/api/v2/channels/${channelSlug}/videos`, true),
-        channelId ? kickFetch(`https://web.kick.com/api/v1/channels/${channelId}/videos`, true) : Promise.resolve(null),
+        resolvedChannelId ? kickFetch(`https://web.kick.com/api/v1/channels/${resolvedChannelId}/videos`, true) : Promise.resolve(null),
     ]);
 
     const v2Data = v2Raw?.data || v2Raw;
     const v2List: any[] = v2Data?.videos || (Array.isArray(v2Data) ? v2Data : []);
     const webList: any[] = Array.isArray(webRaw?.data) ? webRaw.data : [];
+
+    if (!v2List.length && webList.length) {
+        return webList.map(w => ({
+            id: w.id,
+            webId: String(w.id),
+            session_title: w.title,
+            title: w.title,
+            start_time: w.start_time,
+            created_at: w.start_time,
+            duration: (Number(w.duration) || 0) * 1000,
+            views: w.viewer_count || 0,
+            thumbnail: w.thumbnail,
+            is_live: !!w.is_live,
+            categories: w.category ? [w.category] : [],
+            language: w.language || '',
+            is_mature: !!w.is_mature,
+        }));
+    }
 
     if (!webList.length) return v2List;
 
@@ -51,4 +76,28 @@ export async function fetchKickVideos(channelSlug: string, channelId?: number): 
             (webList.length === v2List.length ? webList[i] : undefined);
         return match?.id ? { ...v, webId: String(match.id) } : v;
     });
+}
+
+/**
+ * يستخرج رابط الـ m3u8 الفعلي للتسجيل عبر بروكسي السيرفر (/api/kick?vod=...)
+ * لأن Kick أصبحت توفّره فقط عبر جلسة playback + vod_session.
+ */
+export async function resolveKickVodPlayback(
+    webId: string,
+    channelSlug = 'vilon'
+): Promise<{ src: string; thumbnail?: string } | null> {
+    if (!webId) return null;
+    try {
+        const res = await fetch(
+            `/api/kick?vod=${encodeURIComponent(webId)}&channel=${encodeURIComponent(channelSlug)}`,
+            { headers: { 'Accept': 'application/json' } }
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data?.src) return null;
+        return { src: String(data.src), thumbnail: data.thumbnail ? String(data.thumbnail) : undefined };
+    } catch (error) {
+        console.error(`[resolveKickVodPlayback] Failed for ${webId}:`, error);
+        return null;
+    }
 }

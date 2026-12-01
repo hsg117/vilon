@@ -302,57 +302,65 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ lang, onPlay }) => {
 
   useEffect(() => {
     const channelSlug = 'vilon';
-    
     const endpoints = {
       leaderboard: `https://kick.com/api/v2/channels/${channelSlug}/leaderboards`,
       clips: `https://kick.com/api/v2/channels/${channelSlug}/clips`,
-      videos: `https://kick.com/api/v2/channels/${channelSlug}/videos`,
       channel: `https://kick.com/api/v2/channels/${channelSlug}`
     };
 
-    // جلب معلومات القناة (المتابعين) ثم البثوث السابقة مع معرّفها الحقيقي
-    kickFetch(endpoints.channel).then(rawData => {
-        const data = rawData?.data || rawData; // فك التغليف إن وجد
-        if (data) {
-            setChannelInfo({
-                followers_count: data.followers_count || 0,
-                subscriber_badges: data.subscriber_badges || []
-            });
-        }
-        return fetchKickVideos(channelSlug, data?.id);
-    }).then(videosArray => {
-        setVideos(videosArray.slice(0, 3));
-    }).catch(() => {
-        setChannelInfo(prev => prev ?? { followers_count: 0, subscriber_badges: [] });
-        setVideos([]);
-    });
+    const refreshStats = () => {
+      // جلب معلومات القناة (المتابعين) ثم البثوث السابقة مع معرّفها الحقيقي
+      kickFetch(endpoints.channel).then(rawData => {
+          const data = rawData?.data || rawData; // فك التغليف إن وجد
+          if (data) {
+              setChannelInfo({
+                  followers_count: data.followers_count || 0,
+                  subscriber_badges: data.subscriber_badges || []
+              });
+          }
+          return fetchKickVideos(channelSlug, data?.id);
+      }).then(videosArray => {
+          setVideos(prev => (videosArray.length > 0 || !prev ? videosArray.slice(0, 3) : prev));
+      }).catch(() => {
+          setChannelInfo(prev => prev ?? { followers_count: 0, subscriber_badges: [] });
+          setVideos(prev => prev ?? []);
+      });
 
-    // جلب الداعمين
-    kickFetch(endpoints.leaderboard).then(rawData => {
-        const data = rawData?.data || rawData; // فك التغليف
-        if (data) {
-            setLeaderboards({
-                gifts: data.gifts || [],
-                gifts_week: data.gifts_week || [],
-                gifts_month: data.gifts_month || [] 
-            });
-        }
-    }).catch(() => setLeaderboards({ gifts: [], gifts_week: [], gifts_month: [] }));
+      // جلب الداعمين
+      kickFetch(endpoints.leaderboard).then(rawData => {
+          const data = rawData?.data || rawData; // فك التغليف
+          if (data) {
+              setLeaderboards({
+                  gifts: data.gifts || [],
+                  gifts_week: data.gifts_week || [],
+                  gifts_month: data.gifts_month || [] 
+              });
+          }
+      }).catch(() => setLeaderboards(prev => prev ?? { gifts: [], gifts_week: [], gifts_month: [] }));
 
-    // جلب اللقطات (آخر اللقطات مع منطق استخراج قوي لضمان ظهور البيانات)
-    kickFetch(endpoints.clips).then(rawData => {
-        // فك التغليف لجميع الهياكل المحتملة من Kick API
-        const data = rawData?.data || rawData; 
-        const clipsArray = data?.clips || (Array.isArray(data) ? data : (data?.data && Array.isArray(data.data) ? data.data : []));
-        
-        // ترتيب تنازلي حسب التاريخ (الأحدث أولاً)
-        const sortedClips = [...clipsArray].sort((a: any, b: any) => 
-            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-        );
+      // جلب اللقطات (آخر اللقطات مع منطق استخراج قوي لضمان ظهور البيانات)
+      kickFetch(endpoints.clips).then(rawData => {
+          // فك التغليف لجميع الهياكل المحتملة من Kick API
+          const data = rawData?.data || rawData; 
+          const clipsArray = data?.clips || (Array.isArray(data) ? data : (data?.data && Array.isArray(data.data) ? data.data : []));
+          
+          // ترتيب تنازلي حسب التاريخ (الأحدث أولاً)
+          const sortedClips = [...clipsArray].sort((a: any, b: any) => 
+              new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
 
-        setClips(sortedClips.slice(0, 4));
-    }).catch(() => setClips([]));
+          setClips(prev => (sortedClips.length > 0 || !prev ? sortedClips.slice(0, 4) : prev));
+      }).catch(() => setClips(prev => prev ?? []));
+    };
 
+    refreshStats();
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const start = () => { if (!timer) timer = setInterval(refreshStats, 60000); };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const onVis = () => { if (document.visibilityState === 'visible') { refreshStats(); start(); } else stop(); };
+    start();
+    document.addEventListener('visibilitychange', onVis);
+    return () => { stop(); document.removeEventListener('visibilitychange', onVis); };
   }, []);
 
   return (

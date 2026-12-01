@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import { Language } from '../types';
+import { resolveKickVodPlayback } from '../utils/kickApi';
 
 /* ============================================================
    MediaModal — مشغّل داخلي: يشغّل رابط الـ m3u8 حق كيك مباشرة
@@ -31,33 +32,63 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
   const closeRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<'loading' | 'ready' | 'external' | 'failed'>('loading');
+  const [streamSrc, setStreamSrc] = useState<string>('');
+  const [posterSrc, setPosterSrc] = useState<string>('');
 
-  const canStream = !!(target && target.src);
+  const canStream = !!streamSrc;
 
   useEffect(() => {
-    if (!target) return;
-    setStage(target.src ? 'loading' : 'external');
+    if (!target) {
+      setStreamSrc('');
+      setPosterSrc('');
+      return;
+    }
+
+    let cancelled = false;
+    setPosterSrc(target.poster || '');
+
+    if (target.src) {
+      setStreamSrc(target.src);
+      setStage('loading');
+    } else if (target.kind === 'vod' && target.webId) {
+      setStreamSrc('');
+      setStage('loading');
+      resolveKickVodPlayback(target.webId, channelSlug).then((res) => {
+        if (cancelled) return;
+        if (res?.src) {
+          setStreamSrc(res.src);
+          if (!target.poster && res.thumbnail) setPosterSrc(res.thumbnail);
+        } else {
+          setStage('external');
+        }
+      });
+    } else {
+      setStreamSrc('');
+      setStage('external');
+    }
+
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
     return () => {
+      cancelled = true;
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [target, onClose]);
+  }, [target, channelSlug, onClose]);
 
   // تشغيل الـ HLS داخل الموقع
   useEffect(() => {
-    if (!target?.src) return;
+    if (!streamSrc) return;
     const video = videoRef.current;
     if (!video) return;
 
     let hls: Hls | null = null;
     if (Hls.isSupported()) {
       hls = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 90 });
-      hls.loadSource(target.src);
+      hls.loadSource(streamSrc);
       hls.attachMedia(video);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         setStage('ready');
@@ -67,7 +98,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
         if (data.fatal) setStage('failed');
       });
     } else if (nativeHls(video)) {
-      video.src = target.src;
+      video.src = streamSrc;
       const onReady = () => { setStage('ready'); video.play().catch(() => undefined); };
       video.addEventListener('loadedmetadata', onReady, { once: true });
       video.addEventListener('error', () => setStage('failed'), { once: true });
@@ -76,7 +107,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
     }
 
     return () => { if (hls) hls.destroy(); };
-  }, [target?.src]);
+  }, [streamSrc]);
 
   if (!target) return null;
 
@@ -130,9 +161,9 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
           <div className="relative aspect-video bg-black">
             {canStream && (
               <video
-                key={target.src}
+                key={streamSrc}
                 ref={videoRef}
-                poster={target.poster}
+                poster={posterSrc || undefined}
                 controls
                 playsInline
                 preload="metadata"
@@ -141,7 +172,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
               />
             )}
 
-            {stage === 'loading' && canStream && (
+            {stage === 'loading' && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
                 <span className="w-10 h-10 rounded-full border-2 border-gold/20 border-t-gold animate-spin" />
                 <span className="text-[11px] font-bold tracking-[0.25em] text-white/35 uppercase">{L('تحميل', 'LOADING')}</span>
@@ -150,7 +181,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ target, onClose, channel
 
             {(stage === 'external' || stage === 'failed') && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-                {target.poster && <img src={target.poster} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" />}
+                {posterSrc && <img src={posterSrc} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60" aria-hidden="true" />
                 <div className="relative flex flex-col items-center gap-3">
                   <span className="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-xl font-gaming shadow-[0_0_24px_rgba(229,9,20,0.3)]">
